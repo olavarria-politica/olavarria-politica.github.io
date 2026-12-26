@@ -1,0 +1,1 @@
+window.OP_CONFIG = {};
