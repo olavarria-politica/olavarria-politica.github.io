@@ -1,0 +1,4462 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olavarría Política — Noticias locales, Concejo Deliberante y actualidad</title>
+  <meta
+    name="description"
+    content="Portal de noticias políticas de Olavarría: actualidad del Concejo Deliberante (HCD), gestión municipal, provincia de Buenos Aires, justicia y economía local."
+  />
+  <meta property="og:title" content="Olavarría Política" />
+  <meta
+    property="og:description"
+    content="Noticias de la política, actualidad del Concejo Deliberante, gestión municipal, ciudadanía y economía local de Olavarría."
+  />
+  <meta property="og:type" content="website" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%230A1628'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='32' fill='%23FFFFFF'%3EOP%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+/* ==========================================================================
+   Olavarría Política — Sistema Editorial
+   Inspirado en la prensa gráfica digital argentina y el monograma OP (#0A1628)
+   ========================================================================== */
+
+:root {
+  --bg: #f8f7f3;
+  --surface: #ffffff;
+  --surface-subtle: #f1efe9;
+  --ink: #0f1724;
+  --ink-body: #222933;
+  --ink-muted: #56606f;
+  --ink-faint: #7b8494;
+  --navy: #0a1628;
+  --navy-soft: #16263f;
+  --accent: #9b1d26;
+  --accent-hover: #7c151c;
+  --local-tag: #183e66;
+  --rule: #dfdcd3;
+  --rule-strong: #0a1628;
+  --rule-subtle: #eae7df;
+  --shadow-card: 0 1px 2px rgba(10, 22, 40, 0.04), 0 8px 24px rgba(10, 22, 40, 0.05);
+  --shadow-nav: 0 4px 16px rgba(10, 22, 40, 0.06);
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --max-width: 1240px;
+  --article-width: 720px;
+  --article-font-size: 1.15rem;
+  --radius: 3px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c121b;
+  --surface: #121b28;
+  --surface-subtle: #182334;
+  --ink: #f3f1eb;
+  --ink-body: #d9dde3;
+  --ink-muted: #a1a9b8;
+  --ink-faint: #7d8798;
+  --navy: #070d16;
+  --navy-soft: #1f314b;
+  --accent: #e0525c;
+  --accent-hover: #ef6f78;
+  --local-tag: #6ea8dc;
+  --rule: #253244;
+  --rule-strong: #cbd2dd;
+  --rule-subtle: #1c2738;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-nav: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background-color: var(--accent);
+  z-index: 1000;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Utility Bar & Masthead
+   ========================================================================== */
+.utility-bar {
+  background-color: var(--navy);
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.utility-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.utility-sep {
+  opacity: 0.35;
+}
+
+.utility-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  padding: 3px 9px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.utility-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #fff;
+}
+
+.utility-btn.syncing svg {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4ade80;
+  display: inline-block;
+}
+
+.sync-dot.offline {
+  background: #fbbf24;
+}
+
+/* Masthead */
+.masthead {
+  background-color: var(--bg);
+  padding: 26px 0 20px;
+  text-align: center;
+}
+
+.masthead-brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.masthead-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.op-monogram {
+  width: 52px;
+  height: 52px;
+  background: #0a1628;
+  color: #ffffff;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+[data-theme="dark"] .op-monogram {
+  background: #13233b;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.masthead-wordmark {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.masthead-wordmark span {
+  color: var(--accent);
+}
+
+.masthead-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 640px;
+  line-height: 1.4;
+}
+
+/* Sticky Section Nav */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background-color: var(--bg);
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  transition: box-shadow 0.2s ease;
+}
+
+.site-nav.scrolled {
+  box-shadow: var(--shadow-nav);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+}
+
+.nav-brand-mini {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-brand-mini .op-monogram {
+  width: 28px;
+  height: 28px;
+  font-size: 0.95rem;
+}
+
+.site-nav.scrolled .nav-brand-mini {
+  display: inline-flex;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 7px 11px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: var(--surface-subtle);
+}
+
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  bottom: -6px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.search-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.search-toggle:hover {
+  border-color: var(--ink-muted);
+  background: var(--surface-subtle);
+}
+
+/* Search Panel */
+.search-panel {
+  display: none;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+}
+
+.search-panel.open {
+  display: block;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto;
+  border-bottom: 2px solid var(--rule-strong);
+  padding-bottom: 6px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+  outline: none;
+  padding: 4px 0;
+}
+
+.search-bar input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search-clear {
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.search-clear:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Front Page Sections & Editorial Components
+   ========================================================================== */
+main {
+  min-height: 60vh;
+  padding-top: 32px;
+  padding-bottom: 64px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 2px solid var(--rule-strong);
+  padding-top: 12px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.section-more {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.18s ease;
+}
+
+.section-more:hover {
+  color: var(--accent-hover);
+  transform: translateX(2px);
+}
+
+/* Category Kicker */
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+
+.kicker.local {
+  color: var(--local-tag);
+}
+
+.kicker-meta {
+  color: var(--ink-faint);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+/* Media Frames */
+.media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-frame.portrait img {
+  object-position: center top;
+}
+
+.story-card:hover .media-frame img,
+.hero-lead:hover .media-frame img,
+.side-story:hover .media-frame img {
+  transform: scale(1.03);
+}
+
+.video-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(10, 22, 40, 0.88);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Hero Front Page Grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-lead {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hero-lead .media-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.hero-lead-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.hero-lead:hover .hero-lead-title {
+  color: var(--accent);
+}
+
+.hero-lead-excerpt {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.story-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+/* Right Sidebar Column */
+.hero-sidebar {
+  border-left: 1px solid var(--rule);
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.side-story {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.side-story:first-of-type {
+  padding-top: 2px;
+}
+
+.side-story:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.side-story .media-frame {
+  aspect-ratio: 4 / 3;
+}
+
+.side-story-title {
+  margin: 4px 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.side-story:hover .side-story-title {
+  color: var(--accent);
+}
+
+/* Editorial Grids */
+.editorial-band {
+  margin-bottom: 48px;
+}
+
+.story-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.story-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.story-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.26rem;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.story-card:hover .story-card-title {
+  color: var(--accent);
+}
+
+.story-card-excerpt {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.story-card-horizontal {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.story-card-horizontal .media-frame {
+  aspect-ratio: 16 / 10;
+}
+
+.story-card-horizontal:hover .story-card-title {
+  color: var(--accent);
+}
+
+.story-card-horizontal .story-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Filter Bar & Archive */
+.filter-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.chip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-chip {
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  transition: all 0.18s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--ink-muted);
+  color: var(--ink);
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.sort-select {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+}
+
+.results-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.results-summary p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.empty-state p {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+}
+
+/* Blogger Continuity Strip */
+.sync-banner {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-top: 12px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.sync-banner-copy {
+  max-width: 680px;
+}
+
+.sync-banner-copy h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.sync-banner-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.sync-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 9px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--navy-soft);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--accent);
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+  background: var(--surface-subtle);
+}
+
+/* ==========================================================================
+   Full Article Reader View
+   ========================================================================== */
+.article-shell {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-bottom: 18px;
+  color: var(--ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.article-back:hover {
+  color: var(--accent);
+}
+
+.article-header {
+  max-width: var(--article-width);
+  margin: 0 auto 24px;
+}
+
+.article-title {
+  margin: 10px 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: var(--ink);
+}
+
+.article-excerpt {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.44;
+  color: var(--ink-muted);
+}
+
+.article-byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.byline-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.byline-avatar {
+  width: 34px;
+  height: 34px;
+  background: #0a1628;
+  color: #fff;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.byline-text strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.byline-text span {
+  font-size: 0.8rem;
+  color: var(--ink-faint);
+}
+
+.article-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  min-width: 34px;
+  height: 32px;
+  transition: all 0.16s ease;
+}
+
+.tool-btn:hover {
+  border-color: var(--ink-muted);
+  background: var(--surface-subtle);
+}
+
+.article-hero-media {
+  margin: 0 auto 30px;
+  max-width: 820px;
+}
+
+.article-hero-media img {
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+
+.article-hero-media.portrait img {
+  max-width: 520px;
+  max-height: 620px;
+  margin: 0 auto;
+  object-position: center top;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.article-body {
+  max-width: var(--article-width);
+  margin: 0 auto;
+  font-family: var(--font-serif);
+  font-size: var(--article-font-size);
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.article-body p {
+  margin: 0 0 1.2em;
+}
+
+.article-body p:first-child::first-letter {
+  font-weight: 700;
+}
+
+.article-body h2 {
+  font-family: var(--font-sans);
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 1.8em 0 0.6em;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.35em;
+}
+
+.article-body li {
+  margin-bottom: 0.55em;
+}
+
+.article-body b,
+.article-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.article-footer-meta {
+  max-width: var(--article-width);
+  margin: 34px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tag-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.orig-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.orig-link:hover {
+  color: var(--accent);
+}
+
+.related-section {
+  max-width: var(--max-width);
+  margin: 56px auto 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 44px 0 28px;
+  border-top: 3px solid var(--accent);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.footer-brand strong {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-width: 380px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.footer-col h4 {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.footer-links button,
+.footer-links a {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.74);
+  text-align: left;
+  transition: color 0.18s ease;
+}
+
+.footer-links button:hover,
+.footer-links a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 900;
+  max-width: 340px;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+    padding-top: 22px;
+  }
+
+  .story-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .utility-location {
+    display: none;
+  }
+
+  .masthead {
+    padding: 18px 0 14px;
+  }
+
+  .op-monogram {
+    width: 40px;
+    height: 40px;
+    font-size: 1.35rem;
+  }
+
+  .masthead-tagline {
+    font-size: 0.84rem;
+  }
+
+  .story-grid-3,
+  .story-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .story-card-horizontal {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .story-card-horizontal .story-card-excerpt {
+    display: none;
+  }
+
+  .side-story {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .search-toggle span {
+    display: none;
+  }
+
+  .sync-banner {
+    padding: 18px;
+  }
+
+  .article-excerpt {
+    font-size: 1.1rem;
+  }
+}
+
+/* ==========================================================================
+   Panel de Redacción (Subir, editar, borrar y publicar notas)
+   ========================================================================== */
+.admin-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.admin-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--rule-strong);
+  padding-top: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
+}
+
+.admin-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.admin-subtitle {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.admin-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 24px;
+}
+
+.admin-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 16px;
+  margin-bottom: -1px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.admin-tab:hover {
+  color: var(--ink);
+}
+
+.admin-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  font-size: 0.72rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink-muted);
+}
+
+.admin-tab.active .tab-count {
+  background: var(--accent);
+  color: #fff;
+}
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(270px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.admin-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.admin-card + .admin-card {
+  margin-top: 16px;
+}
+
+.admin-card-title {
+  margin: 0 0 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule-subtle);
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-group:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.admin-input,
+.admin-select,
+.admin-textarea {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.45;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 2px rgba(10, 22, 40, 0.1);
+}
+
+[data-theme="dark"] .admin-input:focus,
+[data-theme="dark"] .admin-select:focus,
+[data-theme="dark"] .admin-textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(224, 82, 92, 0.18);
+}
+
+.admin-input-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+  padding: 12px 14px;
+}
+
+.admin-input-excerpt {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  min-height: 78px;
+  resize: vertical;
+}
+
+.editor-mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--surface-subtle);
+  border: 1px solid var(--rule);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 7px 10px;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.toolbar-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.toolbar-btn:hover {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+[data-theme="dark"] .toolbar-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.toolbar-btn.preview-toggle.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+[data-theme="dark"] .toolbar-btn.preview-toggle.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.admin-body-editor {
+  min-height: 360px;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.65;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  resize: vertical;
+}
+
+.admin-live-preview {
+  min-height: 360px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  padding: 20px 22px;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  line-height: 1.7;
+  color: var(--ink-body);
+}
+
+.admin-live-preview h2 {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  color: var(--ink);
+  margin: 1.2em 0 0.45em;
+}
+
+.admin-live-preview blockquote {
+  margin: 1.2em 0;
+  padding: 8px 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* Upload Zone */
+.upload-zone {
+  position: relative;
+  border: 1.5px dashed var(--rule);
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  text-align: center;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.upload-zone:hover,
+.upload-zone.dragover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.upload-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-zone strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.upload-zone span {
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+.upload-preview {
+  position: relative;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--surface-subtle);
+}
+
+.upload-preview img {
+  width: 100%;
+  max-height: 190px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.upload-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(10, 22, 40, 0.86);
+  color: #fff;
+  border: none;
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 4px 8px;
+}
+
+.upload-remove:hover {
+  background: var(--accent);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 8px;
+}
+
+.tag-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag-toggle {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  color: var(--ink-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+
+.tag-toggle.selected {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+[data-theme="dark"] .tag-toggle.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.editor-action-stack {
+  display: grid;
+  gap: 8px;
+}
+
+.editor-action-stack .btn-primary,
+.editor-action-stack .btn-secondary {
+  justify-content: center;
+  width: 100%;
+}
+
+.editing-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+/* Posts Table in Admin */
+.posts-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.admin-posts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.admin-posts-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  background: var(--surface-subtle);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.admin-posts-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--rule-subtle);
+  vertical-align: middle;
+  font-size: 0.9rem;
+}
+
+.admin-posts-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-post-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-post-thumb {
+  width: 56px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--surface-subtle);
+  flex-shrink: 0;
+}
+
+.admin-post-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+  line-height: 1.25;
+  display: block;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.status-badge.published {
+  background: rgba(22, 101, 52, 0.12);
+  color: #166534;
+}
+
+[data-theme="dark"] .status-badge.published {
+  background: rgba(74, 222, 128, 0.15);
+  color: #86efac;
+}
+
+.status-badge.draft {
+  background: rgba(180, 83, 9, 0.12);
+  color: #b45309;
+}
+
+[data-theme="dark"] .status-badge.draft {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fcd34d;
+}
+
+.status-badge.local {
+  background: rgba(24, 62, 102, 0.11);
+  color: var(--local-tag);
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius);
+  height: 32px;
+}
+
+.btn-danger:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Publish Tab Grid */
+.publish-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.info-callout {
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--navy);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-body);
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .info-callout {
+  border-left-color: var(--accent);
+}
+
+.storage-bar-wrap {
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.storage-bar {
+  height: 6px;
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.storage-bar-fill {
+  height: 100%;
+  background: var(--navy);
+  border-radius: 999px;
+}
+
+[data-theme="dark"] .storage-bar-fill {
+  background: var(--accent);
+}
+
+.utility-btn.admin-cta {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #fff;
+}
+
+.utility-btn.admin-cta:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .editor-layout,
+  .publish-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .admin-posts-table thead {
+    display: none;
+  }
+
+  .admin-posts-table,
+  .admin-posts-table tbody,
+  .admin-posts-table tr,
+  .admin-posts-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-posts-table tr {
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 12px;
+  }
+
+  .admin-posts-table td {
+    border: none;
+    padding: 4px 0;
+  }
+
+  .row-actions {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+
+  .admin-card {
+    padding: 16px;
+  }
+}
+
+
+</style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span id="currentDate">Olavarría, Buenos Aires</span>
+        <span class="utility-sep utility-location" aria-hidden="true">|</span>
+        <span class="utility-location">Olavarría, Buenos Aires</span>
+        <span class="utility-sep" aria-hidden="true">|</span>
+        <span id="syncStatusText" style="display:inline-flex;align-items:center;gap:6px;">
+          <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+          <span id="syncLabel">17 notas importadas</span>
+        </span>
+      </div>
+      <div class="utility-right">
+        <button class="utility-btn admin-cta" id="openAdminBtn" type="button" title="Publicar o editar notas en Olavarría Política">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>Redacción</span>
+        </button>
+        <button class="utility-btn" id="syncBtn" type="button" title="Buscar nuevas notas publicadas en Blogger">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+            <path d="M16 16h5v5" />
+          </svg>
+          <span>Sincronizar</span>
+        </button>
+        <button class="utility-btn" id="themeToggle" type="button" aria-label="Cambiar tema claro u oscuro">
+          <svg id="themeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span id="themeLabel">Oscuro</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <a href="#inicio" class="masthead-brand" id="mastheadLink" aria-label="Ir a la portada de Olavarría Política">
+        <span class="masthead-row">
+          <span class="op-monogram" aria-hidden="true">OP</span>
+          <span class="masthead-wordmark" id="mastheadTitle">Olavarría <span>Política</span></span>
+        </span>
+        <p class="masthead-tagline">
+          Actualidad del Concejo Deliberante, gestión municipal, política provincial, justicia y economía local.
+        </p>
+      </a>
+    </div>
+  </header>
+
+  <nav class="site-nav" id="siteNav" aria-label="Secciones principales">
+    <div class="container nav-inner">
+      <a href="#inicio" class="nav-brand-mini" id="navMiniBrand">
+        <span class="op-monogram" aria-hidden="true">OP</span>
+        <span>Olavarría Política</span>
+      </a>
+      <div class="nav-links" id="navLinks" role="list">
+        <button class="nav-link active" data-section="Inicio" type="button">Portada</button>
+        <button class="nav-link" data-section="Olavarría" type="button">Olavarría</button>
+        <button class="nav-link" data-section="HCD" type="button">HCD</button>
+        <button class="nav-link" data-section="Municipio" type="button">Municipio</button>
+        <button class="nav-link" data-section="Provincia" type="button">Provincia</button>
+        <button class="nav-link" data-section="Nacional" type="button">Nacional</button>
+        <button class="nav-link" data-section="Justicia" type="button">Justicia</button>
+        <button class="nav-link" data-section="Elecciones" type="button">Elecciones</button>
+      </div>
+      <div class="nav-actions">
+        <button class="search-toggle" id="searchToggle" type="button" aria-expanded="false" aria-controls="searchPanel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Buscar</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-panel" id="searchPanel">
+      <div class="container">
+        <div class="search-bar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted)" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar notas por título, tema o protagonista…"
+            aria-label="Buscar notas"
+          />
+          <button class="search-clear" id="searchClear" type="button">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="appMain" class="container" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <span class="op-monogram" aria-hidden="true" style="width:38px;height:38px;font-size:1.25rem;border-color:rgba(255,255,255,0.28);">OP</span>
+            <strong>Olavarría Política</strong>
+          </div>
+          <p class="footer-desc">
+            Periodismo local e información pública sobre el Concejo Deliberante, la gestión municipal, la provincia de Buenos Aires y la política nacional. Todas las notas históricas permanecen sincronizadas desde el archivo original.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Secciones</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-section="Olavarría">Olavarría</button></li>
+            <li><button type="button" data-footer-section="HCD">Concejo Deliberante (HCD)</button></li>
+            <li><button type="button" data-footer-section="Municipio">Gestión Municipal</button></li>
+            <li><button type="button" data-footer-section="Provincia">Provincia y Legislatura</button></li>
+            <li><button type="button" data-footer-section="Nacional">Política Nacional</button></li>
+            <li><button type="button" data-footer-section="Justicia">Justicia</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Archivo y Continuidad</h4>
+          <ul class="footer-links">
+            <li><button type="button" id="footerAdminBtn">Redacción (subir nueva nota)</button></li>
+            <li><a href="https://olavarriapolitica.blogspot.com" target="_blank" rel="noopener noreferrer">Blog original en Blogger ↗</a></li>
+            <li><button type="button" id="footerSyncBtn">Sincronizar últimas notas</button></li>
+            <li><button type="button" data-footer-section="Inicio">Ir a la portada</button></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Olavarría Política · Olavarría, Provincia de Buenos Aires, Argentina.</span>
+        <span>Archivo sincronizado con olavarriapolitica.blogspot.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/posts.js"></script>
+<script src="data/config.js"></script>
+<script src="personalizar.js"></script>
+  <script>
+/* ==========================================================================
+   Olavarría Política — Lógica Editorial, Navegación y Sync en vivo con Blogger
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const BLOG_URL = "https://olavarriapolitica.blogspot.com";
+  const LOCAL_TAGS = new Set(["Olavarría", "HCD", "Municipio", "Educación"]);
+  const PROVINCE_TAGS = new Set(["Provincia", "Senado BA"]);
+  const NATIONAL_TAGS = new Set(["Nacional", "Diputados", "Senado"]);
+  const FILTER_CHIPS = [
+    "Todas",
+    "Olavarría",
+    "HCD",
+    "Municipio",
+    "Provincia",
+    "Nacional",
+    "Justicia",
+    "Elecciones",
+  ];
+
+  const ALL_CATEGORIES = [
+    "Olavarría",
+    "HCD",
+    "Municipio",
+    "Política",
+    "Provincia",
+    "Senado BA",
+    "Nacional",
+    "Diputados",
+    "Senado",
+    "Justicia",
+    "Elecciones",
+    "Educación",
+  ];
+  const STORAGE_KEYS = {
+    custom: "op_custom_posts_v1",
+    edited: "op_edited_posts_v1",
+    deleted: "op_deleted_ids_v1",
+    github: "op_github_cfg_v1",
+  };
+
+  const MONTHS_ES = [
+    "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+  ];
+  const DAYS_ES = [
+    "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado",
+  ];
+
+  function readStorageJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeStorageJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function createEmptyDraft() {
+    const now = new Date();
+    const localIso = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString()
+      .slice(0, 16);
+    return {
+      id: null,
+      title: "",
+      excerpt: "",
+      primaryCategory: "Olavarría",
+      categories: ["Olavarría", "Política"],
+      author: "Olavarría Política",
+      publishedLocal: localIso,
+      imageUrl: "",
+      videoUrl: "",
+      isPortrait: false,
+      bodyRaw: "",
+      originalUrl: "",
+      status: "published",
+    };
+  }
+
+  const state = {
+    basePosts: (window.OLAVARRIA_DATA && Array.isArray(window.OLAVARRIA_DATA.posts))
+      ? window.OLAVARRIA_DATA.posts.slice()
+      : [],
+    customPosts: readStorageJson(STORAGE_KEYS.custom, []),
+    editedPosts: readStorageJson(STORAGE_KEYS.edited, {}),
+    deletedIds: readStorageJson(STORAGE_KEYS.deleted, []),
+    allPosts: [],
+    posts: [],
+    activeSection: "Inicio",
+    archiveFilter: "Todas",
+    sortOrder: "desc",
+    searchQuery: "",
+    activeSlug: null,
+    adminOpen: false,
+    adminTab: "editor",
+    editorDraft: createEmptyDraft(),
+    editorPreview: false,
+    manageFilter: "Todas",
+    manageQuery: "",
+    confirmDeleteId: null,
+    githubCfg: readStorageJson(STORAGE_KEYS.github, {
+      repo: "",
+      branch: "main",
+      path: "data/posts.js",
+      token: "",
+    }),
+    publishingGh: false,
+    fontScale: 1,
+    syncing: false,
+    lastSyncLabel: "",
+  };
+
+  function rebuildPostsState() {
+    const deletedSet = new Set(state.deletedIds || []);
+    const merged = [];
+    const seenIds = new Set();
+
+    // Custom (local) posts first
+    (state.customPosts || []).forEach((p) => {
+      if (!p || !p.id || deletedSet.has(p.id)) return;
+      seenIds.add(p.id);
+      merged.push({ ...p, origin: "local", status: p.status || "published" });
+    });
+
+    // Base posts (from data/posts.js + Blogger sync) with optional local edits
+    (state.basePosts || []).forEach((p) => {
+      if (!p || !p.id || seenIds.has(p.id) || deletedSet.has(p.id)) return;
+      const edited = state.editedPosts && state.editedPosts[p.id];
+      if (edited) {
+        merged.push({ ...p, ...edited, origin: "edited", status: edited.status || "published" });
+      } else {
+        merged.push({ ...p, origin: p.origin || "blogger", status: p.status || "published" });
+      }
+      seenIds.add(p.id);
+    });
+
+    merged.sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime());
+    state.allPosts = merged;
+    state.posts = merged.filter((p) => p.status !== "draft");
+  }
+
+  rebuildPostsState();
+
+  // DOM refs
+  const mainEl = document.getElementById("appMain");
+  const navEl = document.getElementById("siteNav");
+  const navLinksEl = document.getElementById("navLinks");
+  const searchToggle = document.getElementById("searchToggle");
+  const searchPanel = document.getElementById("searchPanel");
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  const syncBtn = document.getElementById("syncBtn");
+  const footerSyncBtn = document.getElementById("footerSyncBtn");
+  const syncLabel = document.getElementById("syncLabel");
+  const syncDot = document.getElementById("syncDot");
+  const themeToggle = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  const themeIcon = document.getElementById("themeIcon");
+  const readingProgress = document.getElementById("readingProgress");
+  const toastEl = document.getElementById("toast");
+
+  /* ------------------------------------------------------------------------
+     Helpers
+     ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatDateEs(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso.slice(0, 10);
+    return `${d.getDate()} de ${MONTHS_ES[d.getMonth()]} de ${d.getFullYear()}`;
+  }
+
+  function formatShortDate(iso) {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso.slice(0, 10);
+    return `${d.getDate()} ${MONTHS_ES[d.getMonth()].slice(0, 3)} ${d.getFullYear()}`;
+  }
+
+  function setHeaderDate() {
+    const now = new Date();
+    const el = document.getElementById("currentDate");
+    if (el) {
+      el.textContent = `${DAYS_ES[now.getDay()]}, ${now.getDate()} de ${MONTHS_ES[now.getMonth()]} de ${now.getFullYear()}`;
+    }
+  }
+
+  function isLocalPost(post) {
+    return LOCAL_TAGS.has(post.primaryCategory) || (post.categories || []).some((c) => c === "HCD" || c === "Municipio");
+  }
+
+  function matchesSection(post, section) {
+    if (!section || section === "Inicio" || section === "Todas") return true;
+    const cats = post.categories || [];
+    if (section === "Provincia") {
+      return cats.some((c) => PROVINCE_TAGS.has(c));
+    }
+    if (section === "Nacional") {
+      return cats.some((c) => NATIONAL_TAGS.has(c));
+    }
+    return cats.includes(section) || post.primaryCategory === section;
+  }
+
+  function slugify(text) {
+    return String(text || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9\s-]/g, "")
+      .toLowerCase()
+      .trim()
+      .replace(/[\s_-]+/g, "-")
+      .slice(0, 80)
+      .replace(/^-|-$/g, "") || "nota";
+  }
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("visible");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      toastEl.classList.remove("visible");
+    }, 3400);
+  }
+
+  function updateSyncBadge(text, offline) {
+    syncLabel.textContent = text;
+    if (offline) {
+      syncDot.classList.add("offline");
+    } else {
+      syncDot.classList.remove("offline");
+    }
+  }
+
+  function renderMedia(post, extraClass) {
+    if (!post.imageUrl) return "";
+    const cls = ["media-frame", post.isPortrait ? "portrait" : "", extraClass || ""]
+      .filter(Boolean)
+      .join(" ");
+    const videoBadge = post.videoId
+      ? `<span class="video-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>Video</span>`
+      : "";
+    return `
+      <div class="${cls}">
+        <img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" loading="lazy" decoding="async" />
+        ${videoBadge}
+      </div>
+    `;
+  }
+
+  function getFilteredPosts(filterName) {
+    const q = state.searchQuery.trim().toLowerCase();
+    const list = state.posts.filter((post) => {
+      if (!matchesSection(post, filterName)) return false;
+      if (!q) return true;
+      const haystack = [
+        post.title,
+        post.excerpt,
+        post.primaryCategory,
+        (post.categories || []).join(" "),
+        post.bodyHtml.replace(/<[^>]+>/g, " "),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+    list.sort((a, b) => {
+      const da = new Date(a.published).getTime() || 0;
+      const db = new Date(b.published).getTime() || 0;
+      return state.sortOrder === "asc" ? da - db : db - da;
+    });
+    return list;
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme
+     ------------------------------------------------------------------------ */
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("op_theme", theme);
+    } catch (_) {}
+    if (theme === "dark") {
+      themeLabel.textContent = "Claro";
+      themeIcon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+    } else {
+      themeLabel.textContent = "Oscuro";
+      themeIcon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+    }
+  }
+
+  function initTheme() {
+    let saved = "light";
+    try {
+      saved = localStorage.getItem("op_theme") || "light";
+    } catch (_) {}
+    applyTheme(saved);
+  }
+
+  /* ------------------------------------------------------------------------
+     Rendering: Front Page, Section View & Article Reader
+     ------------------------------------------------------------------------ */
+  function updateActiveNav() {
+    const isSearching = Boolean(state.searchQuery.trim());
+    navLinksEl.querySelectorAll(".nav-link").forEach((btn) => {
+      const isActive = !state.adminOpen && !state.activeSlug && !isSearching && btn.dataset.section === state.activeSection;
+      btn.classList.toggle("active", isActive);
+    });
+  }
+
+  function isStrictlyLocal(post) {
+    const cats = post.categories || [];
+    return (
+      LOCAL_TAGS.has(post.primaryCategory) ||
+      cats.includes("HCD") ||
+      cats.includes("Municipio") ||
+      (cats.includes("Olavarría") && !cats.includes("Nacional"))
+    );
+  }
+
+  function renderFrontPage() {
+    document.title = "Olavarría Política — Noticias locales, Concejo Deliberante y actualidad";
+    const sorted = state.posts.slice().sort((a, b) => new Date(b.published) - new Date(a.published));
+    if (!sorted.length) {
+      mainEl.innerHTML = `<div class="empty-state"><h3>Sin notas disponibles</h3><p>Tocá "Sincronizar" para importar las publicaciones desde Blogger.</p></div>`;
+      return;
+    }
+
+    const lead = sorted[0];
+    const sidePosts = sorted.slice(1, 5);
+    const localPosts = sorted.filter((p) => p.id !== lead.id && !sidePosts.includes(p) && isStrictlyLocal(p));
+    const localShowcase = localPosts.length >= 3
+      ? localPosts.slice(0, 6)
+      : sorted.filter((p) => isStrictlyLocal(p)).slice(0, 6);
+
+    const shownInLocal = new Set(localShowcase.map((p) => p.id));
+    const nationalProvPosts = sorted
+      .filter((p) => p.id !== lead.id && !sidePosts.includes(p) && !shownInLocal.has(p.id) && !isStrictlyLocal(p))
+      .slice(0, 6);
+
+    const archiveList = getFilteredPosts(state.archiveFilter);
+
+    mainEl.innerHTML = `
+      <section class="hero-grid" aria-label="Noticia principal y últimas publicaciones">
+        <article class="hero-lead" data-open-slug="${escapeHtml(lead.slug)}" tabindex="0" role="link">
+          ${renderMedia(lead)}
+          <div>
+            <span class="kicker ${isLocalPost(lead) ? "local" : ""}">
+              ${escapeHtml(lead.primaryCategory)}
+            </span>
+          </div>
+          <h1 class="hero-lead-title">${escapeHtml(lead.title)}</h1>
+          <p class="hero-lead-excerpt">${escapeHtml(lead.excerpt)}</p>
+          <div class="story-meta">
+            <span>Por <strong>Redacción OP</strong></span>
+            <span aria-hidden="true">·</span>
+            <time datetime="${escapeHtml(lead.published)}">${formatDateEs(lead.published)}</time>
+            <span aria-hidden="true">·</span>
+            <span>${lead.readingTime} min de lectura</span>
+          </div>
+        </article>
+
+        <aside class="hero-sidebar" aria-label="Lo último">
+          <h2 class="sidebar-label">Lo último</h2>
+          ${sidePosts
+            .map(
+              (p) => `
+            <article class="side-story" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+              <div>
+                <span class="kicker ${isLocalPost(p) ? "local" : ""}">${escapeHtml(p.primaryCategory)}</span>
+                <h3 class="side-story-title">${escapeHtml(p.title)}</h3>
+                <div class="story-meta">
+                  <time datetime="${escapeHtml(p.published)}">${formatShortDate(p.published)}</time>
+                  <span>·</span>
+                  <span>${p.readingTime} min</span>
+                </div>
+              </div>
+              ${renderMedia(p)}
+            </article>
+          `
+            )
+            .join("")}
+        </aside>
+      </section>
+
+      <section class="editorial-band" aria-labelledby="localBandHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="localBandHeading">Olavarría y Concejo Deliberante</h2>
+          <button class="section-more" type="button" data-goto-section="Olavarría">
+            Ver todo Olavarría
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="story-grid-3">
+          ${localShowcase
+            .map(
+              (p) => `
+            <article class="story-card" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+              ${renderMedia(p)}
+              <span class="kicker local">${escapeHtml(p.primaryCategory)}</span>
+              <h3 class="story-card-title">${escapeHtml(p.title)}</h3>
+              <p class="story-card-excerpt">${escapeHtml(p.excerpt)}</p>
+              <div class="story-meta">
+                <time datetime="${escapeHtml(p.published)}">${formatShortDate(p.published)}</time>
+                <span>·</span>
+                <span>${p.readingTime} min de lectura</span>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </section>
+
+      ${
+        nationalProvPosts.length
+          ? `
+      <section class="editorial-band" aria-labelledby="nacBandHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="nacBandHeading">Provincia y Nación</h2>
+          <button class="section-more" type="button" data-goto-section="Nacional">
+            Ver más
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="story-grid-2">
+          ${nationalProvPosts
+            .map(
+              (p) => `
+            <article class="story-card-horizontal" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+              ${renderMedia(p)}
+              <div class="story-card-content">
+                <span class="kicker">${escapeHtml(p.primaryCategory)}</span>
+                <h3 class="story-card-title" style="font-size:1.15rem;">${escapeHtml(p.title)}</h3>
+                <p class="story-card-excerpt">${escapeHtml(p.excerpt)}</p>
+                <div class="story-meta">
+                  <time datetime="${escapeHtml(p.published)}">${formatShortDate(p.published)}</time>
+                  <span>·</span>
+                  <span>${p.readingTime} min</span>
+                </div>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </section>`
+          : ""
+      }
+
+      <section class="editorial-band" aria-labelledby="archiveHeading" id="archiveSection">
+        <div class="section-header">
+          <h2 class="section-title" id="archiveHeading">Archivo completo (${state.posts.length} notas)</h2>
+        </div>
+        <div class="filter-controls">
+          <div class="chip-row" role="tablist" aria-label="Filtrar archivo por sección">
+            ${FILTER_CHIPS.map(
+              (chip) => `
+              <button
+                type="button"
+                class="filter-chip ${state.archiveFilter === chip ? "active" : ""}"
+                data-archive-chip="${escapeHtml(chip)}"
+                role="tab"
+                aria-selected="${state.archiveFilter === chip}"
+              >${escapeHtml(chip)}</button>
+            `
+            ).join("")}
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar notas">
+            <option value="desc" ${state.sortOrder === "desc" ? "selected" : ""}>Más recientes primero</option>
+            <option value="asc" ${state.sortOrder === "asc" ? "selected" : ""}>Más antiguas primero</option>
+          </select>
+        </div>
+        <div class="story-grid-3" id="archiveGrid">
+          ${archiveList
+            .map(
+              (p) => `
+            <article class="story-card" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+              ${renderMedia(p)}
+              <span class="kicker ${isLocalPost(p) ? "local" : ""}">${escapeHtml(p.primaryCategory)}</span>
+              <h3 class="story-card-title" style="font-size:1.14rem;">${escapeHtml(p.title)}</h3>
+              <div class="story-meta">
+                <time datetime="${escapeHtml(p.published)}">${formatShortDate(p.published)}</time>
+                <span>·</span>
+                <span>${p.readingTime} min</span>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </section>
+
+      <section class="sync-banner" aria-label="Redacción y sincronización con Blogger">
+        <div class="sync-banner-copy">
+          <h3>Subí notas directo a este sitio o sincronizá desde Blogger</h3>
+          <p>
+            Publicá, editá y subí fotos desde el panel de <strong>Redacción</strong>, conservando las ${state.posts.length} notas de <strong>olavarriapolitica.blogspot.com</strong>. También podés exportar el archivo actualizado o publicarlo directo en GitHub.
+          </p>
+        </div>
+        <div class="sync-banner-actions">
+          <button type="button" class="btn-primary" id="bannerAdminBtn">Subir nueva nota</button>
+          <button type="button" class="btn-secondary" id="bannerSyncBtn">Sincronizar Blogger</button>
+          <a href="${BLOG_URL}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Abrir Blogger ↗</a>
+        </div>
+      </section>
+    `;
+
+    bindCommonInteractions();
+  }
+
+  function renderSectionView() {
+    const label = state.searchQuery.trim()
+      ? `Búsqueda: “${state.searchQuery.trim()}”`
+      : state.activeSection;
+    document.title = `${label} — Olavarría Política`;
+    const list = getFilteredPosts(state.searchQuery.trim() ? "Todas" : state.activeSection);
+
+    mainEl.innerHTML = `
+      <section class="editorial-band">
+        <div class="section-header" style="margin-bottom:14px;">
+          <h1 class="section-title" style="font-size:2rem;">${escapeHtml(label)}</h1>
+          <button class="section-more" type="button" data-goto-section="Inicio">← Volver a la portada</button>
+        </div>
+        <div class="results-summary">
+          <p>${list.length} ${list.length === 1 ? "nota encontrada" : "notas encontradas"}</p>
+          <select class="sort-select" id="sortSelect" aria-label="Ordenar resultados">
+            <option value="desc" ${state.sortOrder === "desc" ? "selected" : ""}>Más recientes primero</option>
+            <option value="asc" ${state.sortOrder === "asc" ? "selected" : ""}>Más antiguas primero</option>
+          </select>
+        </div>
+        ${
+          list.length
+            ? `<div class="story-grid-3">
+                ${list
+                  .map(
+                    (p) => `
+                  <article class="story-card" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+                    ${renderMedia(p)}
+                    <span class="kicker ${isLocalPost(p) ? "local" : ""}">${escapeHtml(p.primaryCategory)}</span>
+                    <h2 class="story-card-title">${escapeHtml(p.title)}</h2>
+                    <p class="story-card-excerpt">${escapeHtml(p.excerpt)}</p>
+                    <div class="story-meta">
+                      <time datetime="${escapeHtml(p.published)}">${formatDateEs(p.published)}</time>
+                      <span>·</span>
+                      <span>${p.readingTime} min</span>
+                    </div>
+                  </article>
+                `
+                  )
+                  .join("")}
+              </div>`
+            : `<div class="empty-state">
+                <h3>No encontramos notas para esa búsqueda</h3>
+                <p>Probá con otro término o volvé a explorar todas las secciones.</p>
+                <button type="button" class="btn-primary" id="resetSearchBtn">Ver todas las notas</button>
+              </div>`
+        }
+      </section>
+    `;
+
+    const resetBtn = document.getElementById("resetSearchBtn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        state.searchQuery = "";
+        searchInput.value = "";
+        searchPanel.classList.remove("open");
+        navigateToSection("Inicio");
+      });
+    }
+    bindCommonInteractions();
+  }
+
+  function renderArticle(post) {
+    document.title = `${post.title} — Olavarría Política`;
+    const related = state.posts
+      .filter((p) => p.id !== post.id)
+      .map((p) => {
+        const shared = (p.categories || []).filter((c) => (post.categories || []).includes(c)).length;
+        return { p, score: shared };
+      })
+      .sort((a, b) => b.score - a.score || new Date(b.p.published) - new Date(a.p.published))
+      .slice(0, 3)
+      .map((item) => item.p);
+
+    const shareUrl = encodeURIComponent(post.originalUrl || window.location.href);
+    const shareTitle = encodeURIComponent(`${post.title} — Olavarría Política`);
+
+    const heroMedia = post.videoId
+      ? `<div class="article-hero-media">
+           <div class="video-embed">
+             <iframe src="https://www.youtube.com/embed/${escapeHtml(post.videoId)}" title="${escapeHtml(post.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+           </div>
+         </div>`
+      : post.imageUrl
+        ? `<figure class="article-hero-media ${post.isPortrait ? "portrait" : ""}">
+             <img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" />
+           </figure>`
+        : "";
+
+    mainEl.innerHTML = `
+      <article class="article-shell">
+        <button type="button" class="article-back" id="articleBackBtn">
+          ← Volver a ${escapeHtml(state.activeSection === "Inicio" ? "la portada" : state.activeSection)}
+        </button>
+
+        <header class="article-header">
+          <div>
+            <span class="kicker ${isLocalPost(post) ? "local" : ""}">${escapeHtml(post.primaryCategory)}</span>
+          </div>
+          <h1 class="article-title">${escapeHtml(post.title)}</h1>
+          <p class="article-excerpt">${escapeHtml(post.excerpt)}</p>
+
+          <div class="article-byline">
+            <div class="byline-author">
+              <span class="byline-avatar" aria-hidden="true">OP</span>
+              <div class="byline-text">
+                <strong>${escapeHtml(post.author || "Olavarría Política")}</strong>
+                <span>${formatDateEs(post.published)} · ${post.readingTime} min de lectura</span>
+              </div>
+            </div>
+            <div class="article-tools" aria-label="Herramientas de lectura y compartir">
+              <button type="button" class="tool-btn" id="fontDecBtn" title="Reducir tamaño de letra">A−</button>
+              <button type="button" class="tool-btn" id="fontIncBtn" title="Aumentar tamaño de letra">A+</button>
+              <a class="tool-btn" href="https://wa.me/?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener noreferrer" title="Compartir en WhatsApp">WhatsApp</a>
+              <a class="tool-btn" href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener noreferrer" title="Compartir en X">X</a>
+              <button type="button" class="tool-btn" id="copyLinkBtn" title="Copiar enlace de la nota">Copiar</button>
+            </div>
+          </div>
+        </header>
+
+        ${heroMedia}
+
+        <div class="article-body" id="articleBody" style="font-size:${(1.15 * state.fontScale).toFixed(2)}rem;">
+          ${post.bodyHtml}
+        </div>
+
+        <div class="article-footer-meta">
+          <div class="tag-list">
+            ${(post.categories || [])
+              .map(
+                (cat) => `<button type="button" class="filter-chip" data-tag-section="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+              )
+              .join("")}
+          </div>
+          ${
+            post.originalUrl
+              ? `<a href="${escapeHtml(post.originalUrl)}" target="_blank" rel="noopener noreferrer" class="orig-link">Ver publicación original en Blogger ↗</a>`
+              : ""
+          }
+        </div>
+      </article>
+
+      <section class="related-section" aria-labelledby="relatedHeading">
+        <div class="section-header">
+          <h2 class="section-title" id="relatedHeading">Seguí leyendo</h2>
+          <button class="section-more" type="button" data-goto-section="Inicio">Ver portada</button>
+        </div>
+        <div class="story-grid-3">
+          ${related
+            .map(
+              (p) => `
+            <article class="story-card" data-open-slug="${escapeHtml(p.slug)}" tabindex="0" role="link">
+              ${renderMedia(p)}
+              <span class="kicker ${isLocalPost(p) ? "local" : ""}">${escapeHtml(p.primaryCategory)}</span>
+              <h3 class="story-card-title" style="font-size:1.14rem;">${escapeHtml(p.title)}</h3>
+              <div class="story-meta">
+                <time datetime="${escapeHtml(p.published)}">${formatShortDate(p.published)}</time>
+                <span>·</span>
+                <span>${p.readingTime} min</span>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
+        </div>
+      </section>
+    `;
+
+    document.getElementById("articleBackBtn").addEventListener("click", () => {
+      state.activeSlug = null;
+      window.location.hash = state.activeSection === "Inicio" ? "#inicio" : `#seccion/${encodeURIComponent(state.activeSection)}`;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const bodyEl = document.getElementById("articleBody");
+    document.getElementById("fontDecBtn").addEventListener("click", () => {
+      state.fontScale = Math.max(0.85, state.fontScale - 0.1);
+      bodyEl.style.fontSize = `${(1.15 * state.fontScale).toFixed(2)}rem`;
+    });
+    document.getElementById("fontIncBtn").addEventListener("click", () => {
+      state.fontScale = Math.min(1.4, state.fontScale + 0.1);
+      bodyEl.style.fontSize = `${(1.15 * state.fontScale).toFixed(2)}rem`;
+    });
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const target = post.originalUrl || window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(target).then(
+          () => showToast("Enlace copiado al portapapeles"),
+          () => showToast("No se pudo copiar automáticamente")
+        );
+      } else {
+        showToast("Enlace listo: " + target.slice(0, 48));
+      }
+    });
+
+    mainEl.querySelectorAll("[data-tag-section]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navigateToSection(btn.dataset.tagSection);
+      });
+    });
+
+    bindCommonInteractions();
+  }
+
+  function render() {
+    updateActiveNav();
+    if (state.adminOpen) {
+      readingProgress.style.width = "0%";
+      renderAdmin();
+      return;
+    }
+    if (state.activeSlug) {
+      const post = state.allPosts.find((p) => p.slug === state.activeSlug);
+      if (post) {
+        renderArticle(post);
+        return;
+      }
+      state.activeSlug = null;
+    }
+    readingProgress.style.width = "0%";
+    if (state.searchQuery.trim() || state.activeSection !== "Inicio") {
+      renderSectionView();
+    } else {
+      renderFrontPage();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactions & Hash Routing
+     ------------------------------------------------------------------------ */
+  function openPost(slug) {
+    state.adminOpen = false;
+    state.activeSlug = slug;
+    window.location.hash = `#nota/${encodeURIComponent(slug)}`;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openAdmin(tab, editId) {
+    state.adminOpen = true;
+    state.activeSlug = null;
+    state.searchQuery = "";
+    searchPanel.classList.remove("open");
+    searchToggle.setAttribute("aria-expanded", "false");
+    if (tab) state.adminTab = tab;
+    if (editId) {
+      loadPostIntoEditor(editId);
+      state.adminTab = "editor";
+    }
+    window.location.hash = "#admin";
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function navigateToSection(section) {
+    state.adminOpen = false;
+    state.activeSlug = null;
+    state.activeSection = section || "Inicio";
+    state.searchQuery = "";
+    searchInput.value = "";
+    searchPanel.classList.remove("open");
+    searchToggle.setAttribute("aria-expanded", "false");
+    window.location.hash = section === "Inicio" ? "#inicio" : `#seccion/${encodeURIComponent(section)}`;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindCommonInteractions() {
+    mainEl.querySelectorAll("[data-open-slug]").forEach((el) => {
+      el.addEventListener("click", () => openPost(el.dataset.openSlug));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openPost(el.dataset.openSlug);
+        }
+      });
+    });
+
+    mainEl.querySelectorAll("[data-goto-section]").forEach((btn) => {
+      btn.addEventListener("click", () => navigateToSection(btn.dataset.gotoSection));
+    });
+
+    mainEl.querySelectorAll("[data-archive-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.archiveFilter = btn.dataset.archiveChip;
+        renderFrontPage();
+      });
+    });
+
+    const sortSel = document.getElementById("sortSelect");
+    if (sortSel) {
+      sortSel.addEventListener("change", (e) => {
+        state.sortOrder = e.target.value;
+        render();
+      });
+    }
+
+    const bannerSync = document.getElementById("bannerSyncBtn");
+    if (bannerSync) {
+      bannerSync.addEventListener("click", syncFromBlogger);
+    }
+
+    const bannerAdmin = document.getElementById("bannerAdminBtn");
+    if (bannerAdmin) {
+      bannerAdmin.addEventListener("click", () => openAdmin("editor"));
+    }
+  }
+
+  function parseHash() {
+    const raw = (window.location.hash || "").replace(/^#/, "");
+    if (window.OP_ADMIN && (raw === "admin" || raw.startsWith("admin/"))) {
+      state.adminOpen = true;
+      state.activeSlug = null;
+      const sub = raw.split("/")[1];
+      if (sub === "notas") state.adminTab = "manage";
+      else if (sub === "publicar") state.adminTab = "publish";
+      else if (sub === "nueva") state.adminTab = "editor";
+      return;
+    }
+    state.adminOpen = false;
+    if (raw.startsWith("nota/")) {
+      state.activeSlug = decodeURIComponent(raw.slice(5));
+      return;
+    }
+    if (raw.startsWith("seccion/")) {
+      state.activeSlug = null;
+      state.searchQuery = "";
+      state.activeSection = decodeURIComponent(raw.slice(8)) || "Inicio";
+      return;
+    }
+    if (raw.startsWith("buscar/")) {
+      state.activeSlug = null;
+      state.searchQuery = decodeURIComponent(raw.slice(7));
+      searchInput.value = state.searchQuery;
+      searchPanel.classList.add("open");
+      searchToggle.setAttribute("aria-expanded", "true");
+      return;
+    }
+    state.activeSlug = null;
+    state.searchQuery = "";
+    state.activeSection = "Inicio";
+  }
+
+  /* ------------------------------------------------------------------------
+     Live Blogger JSONP Sync (funciona en cualquier hosting estático)
+     ------------------------------------------------------------------------ */
+  function upgradeImageUrl(url) {
+    if (!url) return "";
+    if (url.includes("blogger.googleusercontent.com")) {
+      return url.replace(/\/(?:s|w)\d+(?:-[a-z0-9]+)*\//, "/s1200/");
+    }
+    if (url.includes("img.youtube.com/vi/")) {
+      return url.replace(/\/(?:default|mqdefault|sddefault)\.jpg/, "/hqdefault.jpg");
+    }
+    return url;
+  }
+
+  function parseBloggerEntryClient(entry) {
+    const rawId = (entry.id && entry.id.$t) || "";
+    const id = rawId.includes("post-") ? rawId.split("post-")[1] : rawId;
+    const title = ((entry.title && entry.title.$t) || "").replace(/\s+/g, " ").trim();
+    const published = (entry.published && entry.published.$t) || "";
+    const updated = (entry.updated && entry.updated.$t) || "";
+    const categories = (entry.category || []).map((c) => c.term).filter(Boolean);
+    const altLink = (entry.link || []).find((l) => l.rel === "alternate");
+    const originalUrl = altLink ? altLink.href : "";
+    const rawHtml = (entry.content && entry.content.$t) || "";
+
+    const temp = document.createElement("div");
+    temp.innerHTML = rawHtml.replace(/&nbsp;/g, " ");
+
+    let imageUrl = "";
+    let isPortrait = false;
+    let videoId = "";
+
+    const firstImg = temp.querySelector("img");
+    if (firstImg) {
+      const ow = parseInt(firstImg.getAttribute("data-original-width") || "0", 10);
+      const oh = parseInt(firstImg.getAttribute("data-original-height") || "0", 10);
+      if (ow && oh && oh > ow * 0.98) isPortrait = true;
+      const parentA = firstImg.closest("a");
+      const rawSrc = (parentA && parentA.href && parentA.href.includes("blogger.googleusercontent.com"))
+        ? parentA.href
+        : firstImg.src;
+      imageUrl = upgradeImageUrl(rawSrc);
+    }
+
+    const firstIframe = temp.querySelector('iframe[src*="youtube.com/embed/"]');
+    if (firstIframe) {
+      const m = firstIframe.src.match(/embed\/([a-zA-Z0-9_-]+)/);
+      if (m) {
+        videoId = m[1];
+        if (!imageUrl) imageUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+      }
+    }
+
+    // Extract leading excerpt
+    let excerpt = "";
+    const firstB = temp.querySelector("p > b, b");
+    if (firstB && firstB.textContent.trim().length > 35) {
+      const firstBlock = firstB.closest("p") || firstB;
+      if (temp.textContent.trim().startsWith(firstBlock.textContent.trim().slice(0, 25))) {
+        excerpt = firstBlock.textContent.replace(/\s+/g, " ").trim();
+        firstBlock.remove();
+      }
+    }
+
+    // Remove hero image/iframe wrapper from body
+    if (firstImg) {
+      const wrapper = firstImg.closest(".separator") || firstImg.closest("a") || firstImg;
+      wrapper.remove();
+    }
+    if (firstIframe) {
+      const wrapper = firstIframe.closest(".separator") || firstIframe;
+      wrapper.remove();
+    }
+
+    // Strip inline styles/classes & empty paragraphs
+    temp.querySelectorAll("[style],[class]").forEach((el) => {
+      el.removeAttribute("style");
+      el.removeAttribute("class");
+    });
+    const text = temp.textContent.replace(/\s+/g, " ").trim();
+    if (!excerpt) {
+      excerpt = text.length > 210 ? text.slice(0, 207).replace(/\s+\S*$/, "") + "…" : text;
+    }
+
+    const bodyHtml = temp.innerHTML.trim();
+    const wordCount = (excerpt + " " + text).split(/\s+/).filter(Boolean).length;
+    const readingTime = Math.max(1, Math.ceil(wordCount / 210));
+
+    let primaryCategory = "Política";
+    for (const pref of ["HCD", "Municipio", "Justicia", "Senado BA", "Diputados", "Senado", "Elecciones", "Educación", "Provincia", "Nacional", "Olavarría"]) {
+      if (categories.includes(pref)) {
+        primaryCategory = pref;
+        break;
+      }
+    }
+
+    return {
+      id,
+      slug: slugify(title),
+      title,
+      published,
+      updated,
+      categories,
+      primaryCategory,
+      originalUrl,
+      author: (entry.author && entry.author[0] && entry.author[0].name && entry.author[0].name.$t) || "Olavarría Política",
+      excerpt,
+      bodyHtml,
+      imageUrl,
+      videoId,
+      isPortrait,
+      wordCount,
+      readingTime,
+    };
+  }
+
+  function syncFromBlogger() {
+    if (state.syncing) return;
+    state.syncing = true;
+    syncBtn.classList.add("syncing");
+    updateSyncBadge("Sincronizando…", false);
+
+    const cbName = "__opBloggerCallback_" + Date.now();
+    const script = document.createElement("script");
+    let settled = false;
+
+    const cleanup = () => {
+      state.syncing = false;
+      syncBtn.classList.remove("syncing");
+      if (script.parentNode) script.parentNode.removeChild(script);
+      delete window[cbName];
+    };
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      updateSyncBadge(`${state.posts.length} notas (archivo local)`, true);
+      showToast("Mostrando el archivo guardado. No hubo respuesta de Blogger.");
+    }, 9000);
+
+    window[cbName] = function (data) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        const entries = (data && data.feed && data.feed.entry) || [];
+        const existingById = new Map(state.basePosts.map((p) => [p.id, p]));
+        let added = 0;
+
+        entries.forEach((entry) => {
+          const parsed = parseBloggerEntryClient(entry);
+          if (!parsed.id) return;
+          if (!existingById.has(parsed.id)) {
+            state.basePosts.push({ ...parsed, origin: "blogger", status: "published" });
+            existingById.set(parsed.id, parsed);
+            added++;
+          }
+        });
+
+        rebuildPostsState();
+        updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+        showToast(
+          added > 0
+            ? `Se sumaron ${added} ${added === 1 ? "nota nueva" : "notas nuevas"} desde Blogger.`
+            : `Al día: ya tenés todas las notas de Blogger (${state.posts.length} publicadas).`
+        );
+        render();
+      } catch (err) {
+        updateSyncBadge(`${state.posts.length} notas (archivo local)`, true);
+        showToast("Error al leer el feed de Blogger. Se mantiene el archivo local.");
+      } finally {
+        cleanup();
+      }
+    };
+
+    script.src = `${BLOG_URL}/feeds/posts/default?alt=json-in-script&max-results=150&callback=${cbName}`;
+    script.onerror = function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      cleanup();
+      updateSyncBadge(`${state.posts.length} notas (archivo local)`, true);
+      showToast("Sin conexión con Blogger; mostrando las notas guardadas.");
+    };
+    document.head.appendChild(script);
+  }
+
+  /* ------------------------------------------------------------------------
+     Panel de Redacción: Crear, editar, borrar, subir fotos y publicar notas
+     ------------------------------------------------------------------------ */
+  function extractYouTubeId(input) {
+    const raw = String(input || "").trim();
+    if (!raw) return "";
+    if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+    const match = raw.match(
+      /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+    );
+    return match ? match[1] : "";
+  }
+
+  function inlineFormatToHtml(text) {
+    let s = escapeHtml(text);
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    s = s.replace(/\*([^*\n]+)\*/g, "<i>$1</i>");
+    return s;
+  }
+
+  function formatEditorTextToHtml(raw) {
+    const src = String(raw || "").trim();
+    if (!src) return "";
+    // If user pasted HTML directly (e.g. from Blogger or Word), keep it clean
+    if (/<(?:p|h2|h3|ul|ol|blockquote|div)\b/i.test(src)) {
+      return src
+        .replace(/<script[\s\S]*?<\/script>/gi, "")
+        .replace(/\son[a-z]+\s*=\s*"[^"]*"/gi, "")
+        .trim();
+    }
+    const blocks = src.split(/\n{2,}/);
+    return blocks
+      .map((block) => {
+        const trimmed = block.trim();
+        if (!trimmed) return "";
+        if (/^##\s+/.test(trimmed)) {
+          return `<h2>${inlineFormatToHtml(trimmed.replace(/^##\s+/, ""))}</h2>`;
+        }
+        if (/^>\s?/.test(trimmed)) {
+          const quote = trimmed
+            .split("\n")
+            .map((l) => l.replace(/^>\s?/, ""))
+            .join(" ");
+          return `<blockquote>${inlineFormatToHtml(quote)}</blockquote>`;
+        }
+        const lines = trimmed.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (lines.every((l) => /^[-*•]\s+/.test(l))) {
+          const items = lines
+            .map((l) => `<li>${inlineFormatToHtml(l.replace(/^[-*•]\s+/, ""))}</li>`)
+            .join("");
+          return `<ul>${items}</ul>`;
+        }
+        return `<p>${lines.map(inlineFormatToHtml).join("<br />")}</p>`;
+      })
+      .filter(Boolean)
+      .join("\n");
+  }
+
+  function htmlToEditableText(html) {
+    const raw = String(html || "").trim();
+    if (!raw) return "";
+    // Convert our semantic HTML back to clean editable text when editing
+    const tmp = document.createElement("div");
+    tmp.innerHTML = raw;
+    const parts = [];
+    Array.from(tmp.childNodes).forEach((node) => {
+      if (node.nodeType === 3) {
+        const t = node.textContent.trim();
+        if (t) parts.push(t);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === "h2" || tag === "h3") {
+        parts.push("## " + node.textContent.trim());
+      } else if (tag === "blockquote") {
+        parts.push("> " + node.textContent.trim());
+      } else if (tag === "ul" || tag === "ol") {
+        const items = Array.from(node.querySelectorAll("li")).map(
+          (li) => "- " + li.textContent.trim()
+        );
+        if (items.length) parts.push(items.join("\n"));
+      } else if (tag === "p") {
+        const inner = node.innerHTML
+          .replace(/<b>([\s\S]*?)<\/b>/gi, "**$1**")
+          .replace(/<strong>([\s\S]*?)<\/strong>/gi, "**$1**")
+          .replace(/<i>([\s\S]*?)<\/i>/gi, "*$1*")
+          .replace(/<em>([\s\S]*?)<\/em>/gi, "*$1*")
+          .replace(/<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<[^>]+>/g, "")
+          .replace(/&nbsp;/g, " ")
+          .replace(/&amp;/g, "&")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&quot;/g, '"')
+          .trim();
+        if (inner) parts.push(inner);
+      } else {
+        const t = node.textContent.trim();
+        if (t) parts.push(t);
+      }
+    });
+    return parts.join("\n\n");
+  }
+
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type.startsWith("image/")) {
+        reject(new Error("El archivo no es una imagen válida."));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Formato de imagen no compatible."));
+        img.onload = () => {
+          const maxW = 1200;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          resolve({ dataUrl, isPortrait: h > w * 0.98, width: w, height: h });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function estimateStorageUsage() {
+    let totalBytes = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("op_")) {
+          totalBytes += ((localStorage.getItem(k) || "").length + k.length) * 2;
+        }
+      }
+    } catch (_) {}
+    const mb = totalBytes / (1024 * 1024);
+    const pct = Math.min(100, Math.round((mb / 5) * 100));
+    return { mb: mb.toFixed(2), pct };
+  }
+
+  function loadPostIntoEditor(id) {
+    const post = state.allPosts.find((p) => p.id === id);
+    if (!post) return;
+    let localIso = createEmptyDraft().publishedLocal;
+    if (post.published) {
+      const d = new Date(post.published);
+      if (!isNaN(d.getTime())) {
+        localIso = new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16);
+      }
+    }
+    state.editorDraft = {
+      id: post.id,
+      title: post.title || "",
+      excerpt: post.excerpt || "",
+      primaryCategory: post.primaryCategory || "Olavarría",
+      categories: Array.isArray(post.categories) ? post.categories.slice() : ["Olavarría"],
+      author: post.author || "Olavarría Política",
+      publishedLocal: localIso,
+      imageUrl: post.imageUrl || "",
+      videoUrl: post.videoId ? `https://www.youtube.com/watch?v=${post.videoId}` : "",
+      isPortrait: Boolean(post.isPortrait),
+      bodyRaw: htmlToEditableText(post.bodyHtml || ""),
+      originalUrl: post.originalUrl || "",
+      status: post.status || "published",
+    };
+    state.editorPreview = false;
+  }
+
+  function buildExportPayload(includeDrafts) {
+    const list = (includeDrafts ? state.allPosts : state.posts)
+      .slice()
+      .sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime())
+      .map(({ origin, ...rest }) => rest);
+    const baseMeta = (window.OLAVARRIA_DATA && window.OLAVARRIA_DATA.meta) || {
+      title: "Olavarría Política",
+      blogUrl: BLOG_URL,
+    };
+    return {
+      meta: {
+        ...baseMeta,
+        updated: new Date().toISOString(),
+        totalPosts: list.length,
+      },
+      posts: list,
+    };
+  }
+
+  function downloadFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function saveEditorPost(targetStatus) {
+    const d = state.editorDraft;
+    const title = d.title.trim();
+    if (!title) {
+      showToast("Escribí un título antes de guardar.");
+      const titleInput = document.getElementById("edTitle");
+      if (titleInput) titleInput.focus();
+      return null;
+    }
+    const bodyHtml = formatEditorTextToHtml(d.bodyRaw);
+    if (!bodyHtml && !d.excerpt.trim()) {
+      showToast("Agregá al menos un copete o el texto de la nota.");
+      const bodyEl = document.getElementById("edBody");
+      if (bodyEl) bodyEl.focus();
+      return null;
+    }
+
+    const videoId = extractYouTubeId(d.videoUrl);
+    let imageUrl = (d.imageUrl || "").trim();
+    if (!imageUrl && videoId) {
+      imageUrl = `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`;
+    }
+
+    const categories = Array.from(new Set([d.primaryCategory, ...(d.categories || [])])).filter(Boolean);
+    const pubDate = d.publishedLocal ? new Date(d.publishedLocal) : new Date();
+    const publishedIso = isNaN(pubDate.getTime()) ? new Date().toISOString() : pubDate.toISOString();
+
+    const excerptText = d.excerpt.trim()
+      || bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 210);
+    const plainBody = bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const wordCount = (excerptText + " " + plainBody).split(/\s+/).filter(Boolean).length;
+    const readingTime = Math.max(1, Math.ceil(wordCount / 210));
+
+    const isExistingBase = d.id && state.basePosts.some((p) => p.id === d.id);
+    const postId = d.id || `local-${Date.now()}`;
+    const existingObj = state.allPosts.find((p) => p.id === postId);
+
+    const record = {
+      id: postId,
+      slug: (existingObj && existingObj.slug) || `${slugify(title)}-${String(postId).slice(-4)}`,
+      title,
+      published: publishedIso,
+      updated: new Date().toISOString(),
+      categories,
+      primaryCategory: d.primaryCategory || "Olavarría",
+      originalUrl: d.originalUrl || "",
+      author: (d.author || "Olavarría Política").trim(),
+      excerpt: excerptText,
+      bodyHtml,
+      imageUrl,
+      videoId,
+      isPortrait: Boolean(d.isPortrait),
+      wordCount,
+      readingTime,
+      status: targetStatus,
+    };
+
+    if (isExistingBase) {
+      state.editedPosts[postId] = record;
+      if (!writeStorageJson(STORAGE_KEYS.edited, state.editedPosts)) {
+        showToast("Sin espacio local suficiente. Probá con una foto más liviana o exportá posts.js.");
+        return null;
+      }
+    } else {
+      const idx = state.customPosts.findIndex((p) => p.id === postId);
+      if (idx >= 0) {
+        state.customPosts[idx] = record;
+      } else {
+        state.customPosts.unshift(record);
+      }
+      if (!writeStorageJson(STORAGE_KEYS.custom, state.customPosts)) {
+        showToast("Sin espacio local suficiente. Probá con una foto más liviana o exportá posts.js.");
+        return null;
+      }
+    }
+
+    // Ensure not in deleted list
+    state.deletedIds = state.deletedIds.filter((x) => x !== postId);
+    writeStorageJson(STORAGE_KEYS.deleted, state.deletedIds);
+
+    rebuildPostsState();
+    updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+    state.editorDraft = createEmptyDraft();
+    state.editorPreview = false;
+
+    if (targetStatus === "draft") {
+      showToast("Borrador guardado en Mis notas.");
+      state.adminTab = "manage";
+      render();
+    } else {
+      showToast("¡Nota publicada! Ya aparece en la portada.");
+      openPost(record.slug);
+    }
+    return record;
+  }
+
+  function deletePostById(id) {
+    const isCustom = state.customPosts.some((p) => p.id === id);
+    if (isCustom) {
+      state.customPosts = state.customPosts.filter((p) => p.id !== id);
+      writeStorageJson(STORAGE_KEYS.custom, state.customPosts);
+    } else {
+      if (!state.deletedIds.includes(id)) {
+        state.deletedIds.push(id);
+        writeStorageJson(STORAGE_KEYS.deleted, state.deletedIds);
+      }
+    }
+    state.confirmDeleteId = null;
+    rebuildPostsState();
+    updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+    showToast("Nota eliminada.");
+    render();
+  }
+
+  function togglePostStatus(id) {
+    const post = state.allPosts.find((p) => p.id === id);
+    if (!post) return;
+    const nextStatus = post.status === "draft" ? "published" : "draft";
+    const isCustom = state.customPosts.some((p) => p.id === id);
+    if (isCustom) {
+      const idx = state.customPosts.findIndex((p) => p.id === id);
+      state.customPosts[idx] = { ...state.customPosts[idx], status: nextStatus };
+      writeStorageJson(STORAGE_KEYS.custom, state.customPosts);
+    } else {
+      state.editedPosts[id] = { ...(state.editedPosts[id] || post), status: nextStatus };
+      writeStorageJson(STORAGE_KEYS.edited, state.editedPosts);
+    }
+    rebuildPostsState();
+    updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+    showToast(nextStatus === "published" ? "Nota publicada en portada." : "Nota movida a borradores.");
+    render();
+  }
+
+  function restoreDeletedPosts() {
+    state.deletedIds = [];
+    writeStorageJson(STORAGE_KEYS.deleted, []);
+    rebuildPostsState();
+    updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+    showToast("Se restauraron las notas borradas.");
+    render();
+  }
+
+  async function githubApiRequest(url, token, options) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+        ...(options && options.headers ? options.headers : {}),
+      },
+    });
+    if (!res.ok) {
+      let msg = `GitHub HTTP ${res.status}`;
+      try {
+        const errData = await res.json();
+        if (errData && errData.message) msg = errData.message;
+      } catch (_) {}
+      throw new Error(msg);
+    }
+    return res.json();
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin);
+  }
+
+  async function publishToGitHub() {
+    const cfg = state.githubCfg;
+    const repo = (cfg.repo || "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+    const branch = (cfg.branch || "main").trim();
+    const targetPath = (cfg.path || "data/posts.js").trim().replace(/^\/+/, "");
+    const token = (cfg.token || "").trim();
+
+    if (!repo.includes("/") || !token) {
+      showToast("Completá el repositorio (usuario/repo) y tu token de GitHub.");
+      return;
+    }
+
+    state.publishingGh = true;
+    render();
+
+    try {
+      const payload = buildExportPayload(false);
+      // Upload any base64 local images into assets/uploads/ so posts.js stays fast
+      let uploadedImgs = 0;
+      for (const post of payload.posts) {
+        if (post.imageUrl && post.imageUrl.startsWith("data:image/")) {
+          const b64Body = post.imageUrl.split(",")[1];
+          const imgPath = `assets/uploads/${slugify(post.slug || post.id)}.jpg`;
+          const imgUrl = `https://api.github.com/repos/${repo}/contents/${imgPath}`;
+          let existingSha = undefined;
+          try {
+            const meta = await githubApiRequest(`${imgUrl}?ref=${encodeURIComponent(branch)}`, token, { method: "GET" });
+            existingSha = meta.sha;
+          } catch (_) {}
+          await githubApiRequest(imgUrl, token, {
+            method: "PUT",
+            body: JSON.stringify({
+              message: `Subir imagen de portada: ${post.title.slice(0, 60)}`,
+              content: b64Body,
+              branch,
+              ...(existingSha ? { sha: existingSha } : {}),
+            }),
+          });
+          post.imageUrl = imgPath;
+          uploadedImgs++;
+        }
+      }
+
+      const fileContent = "window.OLAVARRIA_DATA = " + JSON.stringify(payload) + ";\n";
+      const fileUrl = `https://api.github.com/repos/${repo}/contents/${targetPath}`;
+      let sha = undefined;
+      try {
+        const meta = await githubApiRequest(`${fileUrl}?ref=${encodeURIComponent(branch)}`, token, { method: "GET" });
+        sha = meta.sha;
+      } catch (_) {}
+
+      await githubApiRequest(fileUrl, token, {
+        method: "PUT",
+        body: JSON.stringify({
+          message: `Publicar actualización de notas (${payload.posts.length} notas)`,
+          content: utf8ToBase64(fileContent),
+          branch,
+          ...(sha ? { sha } : {}),
+        }),
+      });
+
+      showToast(
+        `¡Publicado en GitHub! ${payload.posts.length} notas${uploadedImgs ? ` y ${uploadedImgs} fotos` : ""} actualizadas.`
+      );
+    } catch (err) {
+      showToast(`Error al publicar en GitHub: ${err.message}`);
+    } finally {
+      state.publishingGh = false;
+      render();
+    }
+  }
+
+  function renderAdminEditorTab() {
+    const d = state.editorDraft;
+    const isEditing = Boolean(d.id);
+    const ytId = extractYouTubeId(d.videoUrl);
+    const previewHtml = formatEditorTextToHtml(d.bodyRaw) || "<p style='color:var(--ink-faint);font-style:italic;'>Escribí el cuerpo de la nota para ver la vista previa.</p>";
+
+    return `
+      ${
+        isEditing
+          ? `<div class="editing-banner">
+              <span>Editando nota existente: <strong>${escapeHtml(d.title)}</strong></span>
+              <button type="button" class="btn-secondary" id="cancelEditBtn" style="padding:5px 12px;font-size:0.78rem;">Crear nota nueva en su lugar</button>
+            </div>`
+          : ""
+      }
+      <div class="editor-layout">
+        <div>
+          <div class="admin-card">
+            <div class="field-group">
+              <label class="field-label" for="edTitle">Título de la nota</label>
+              <input
+                type="text"
+                id="edTitle"
+                class="admin-input admin-input-title"
+                placeholder="Ej: El HCD aprobó una nueva ordenanza para el transporte local"
+                value="${escapeHtml(d.title)}"
+              />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="edExcerpt">
+                Bajada / Copete
+                <span class="field-hint">Resumen que aparece en la portada</span>
+              </label>
+              <textarea
+                id="edExcerpt"
+                class="admin-input admin-input-excerpt"
+                placeholder="Escribí una síntesis clara de 1 o 2 oraciones…"
+              >${escapeHtml(d.excerpt)}</textarea>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label">
+                Cuerpo de la nota
+                <span class="field-hint">Dejá una línea en blanco entre párrafos</span>
+              </div>
+              <div class="editor-mode-row">
+                <div class="editor-toolbar" aria-label="Formato de texto">
+                  <button type="button" class="toolbar-btn" data-fmt="bold" title="Negrita (**texto**)"><strong>B</strong></button>
+                  <button type="button" class="toolbar-btn" data-fmt="italic" title="Cursiva (*texto*)"><em>I</em></button>
+                  <button type="button" class="toolbar-btn" data-fmt="h2" title="Subtítulo (## Título)">H2</button>
+                  <button type="button" class="toolbar-btn" data-fmt="list" title="Lista con viñetas">• Lista</button>
+                  <button type="button" class="toolbar-btn" data-fmt="quote" title="Cita destacada">❝ Cita</button>
+                  <button type="button" class="toolbar-btn" data-fmt="link" title="Insertar enlace">Enlace</button>
+                </div>
+                <button
+                  type="button"
+                  class="toolbar-btn preview-toggle ${state.editorPreview ? "active" : ""}"
+                  id="togglePreviewBtn"
+                >${state.editorPreview ? "Volver a editar" : "Vista previa"}</button>
+              </div>
+              ${
+                state.editorPreview
+                  ? `<div class="admin-live-preview" id="edLivePreview">${previewHtml}</div>`
+                  : `<textarea
+                      id="edBody"
+                      class="admin-textarea admin-body-editor"
+                      placeholder="Redactá o pegá el texto completo de la nota acá…"
+                    >${escapeHtml(d.bodyRaw)}</textarea>`
+              }
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-card">
+            <h3 class="admin-card-title">Publicación</h3>
+            <div class="field-group">
+              <label class="field-label" for="edAuthor">Autor / Firma</label>
+              <input type="text" id="edAuthor" class="admin-input" value="${escapeHtml(d.author)}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edDate">Fecha y hora</label>
+              <input type="datetime-local" id="edDate" class="admin-input" value="${escapeHtml(d.publishedLocal)}" />
+            </div>
+            <div class="editor-action-stack">
+              <button type="button" class="btn-primary" id="publishPostBtn">
+                ${isEditing ? "Guardar y publicar cambios" : "Publicar nota ahora"}
+              </button>
+              <button type="button" class="btn-secondary" id="saveDraftBtn">Guardar como borrador</button>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 class="admin-card-title">Sección y etiquetas</h3>
+            <div class="field-group">
+              <label class="field-label" for="edPrimaryCat">Sección principal</label>
+              <select id="edPrimaryCat" class="admin-select">
+                ${ALL_CATEGORIES.map(
+                  (c) => `<option value="${escapeHtml(c)}" ${d.primaryCategory === c ? "selected" : ""}>${escapeHtml(c)}</option>`
+                ).join("")}
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">Etiquetas adicionales</span>
+              <div class="tag-picker">
+                ${ALL_CATEGORIES.map(
+                  (c) => `<button type="button" class="tag-toggle ${(d.categories || []).includes(c) ? "selected" : ""}" data-toggle-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+                ).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h3 class="admin-card-title">Imagen de portada o video</h3>
+            ${
+              d.imageUrl
+                ? `<div class="upload-preview">
+                     <img src="${escapeHtml(d.imageUrl)}" alt="Vista previa de portada" />
+                     <button type="button" class="upload-remove" id="removeImgBtn">Quitar</button>
+                   </div>`
+                : ""
+            }
+            <div class="upload-zone" id="uploadZone">
+              <input type="file" id="edImageFile" accept="image/*" aria-label="Subir imagen desde tu dispositivo" />
+              <strong>Subir foto desde tu compu o celular</strong>
+              <span>Se optimiza automáticamente (JPG, máx. 1200 px)</span>
+            </div>
+            <div class="field-group" style="margin-top:12px;">
+              <label class="field-label" for="edImageUrl">O pegar enlace de imagen</label>
+              <input type="url" id="edImageUrl" class="admin-input" placeholder="https://..." value="${d.imageUrl && !d.imageUrl.startsWith("data:") ? escapeHtml(d.imageUrl) : ""}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="edVideoUrl">Video de YouTube (opcional)</label>
+              <input type="text" id="edVideoUrl" class="admin-input" placeholder="https://youtu.be/... o watch?v=..." value="${escapeHtml(d.videoUrl)}" />
+              ${ytId ? `<div class="field-hint" style="margin-top:4px;color:var(--local-tag);">Video detectado: ${escapeHtml(ytId)}</div>` : ""}
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="edPortrait" ${d.isPortrait ? "checked" : ""} />
+              <span>La foto es vertical (encuadre superior)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAdminManageTab() {
+    const q = state.manageQuery.trim().toLowerCase();
+    const list = state.allPosts.filter((p) => {
+      if (state.manageFilter === "Publicadas" && p.status === "draft") return false;
+      if (state.manageFilter === "Borradores" && p.status !== "draft") return false;
+      if (state.manageFilter === "Locales" && p.origin === "blogger") return false;
+      if (!q) return true;
+      return `${p.title} ${p.primaryCategory} ${(p.categories || []).join(" ")}`.toLowerCase().includes(q);
+    });
+
+    const draftCount = state.allPosts.filter((p) => p.status === "draft").length;
+    const localCount = state.allPosts.filter((p) => p.origin !== "blogger").length;
+
+    return `
+      <div class="posts-list-toolbar">
+        <div class="chip-row">
+          ${[
+            ["Todas", state.allPosts.length],
+            ["Publicadas", state.posts.length],
+            ["Borradores", draftCount],
+            ["Locales", localCount],
+          ]
+            .map(
+              ([name, count]) => `<button type="button" class="filter-chip ${state.manageFilter === name ? "active" : ""}" data-manage-filter="${name}">${name} (${count})</button>`
+            )
+            .join("")}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="search" id="manageSearch" class="admin-input" placeholder="Filtrar notas…" value="${escapeHtml(state.manageQuery)}" style="width:210px;padding:7px 11px;font-size:0.86rem;" />
+          ${
+            state.deletedIds.length
+              ? `<button type="button" class="btn-secondary" id="restoreDeletedBtn" style="padding:6px 12px;font-size:0.8rem;">Restaurar borradas (${state.deletedIds.length})</button>`
+              : ""
+          }
+        </div>
+      </div>
+
+      ${
+        list.length
+          ? `<table class="admin-posts-table">
+              <thead>
+                <tr>
+                  <th>Nota</th>
+                  <th>Sección</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th style="text-align:right;">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list
+                  .map((p) => {
+                    const isDraft = p.status === "draft";
+                    const sourceLabel = p.origin === "local" ? "Nueva" : p.origin === "edited" ? "Editada" : "Blogger";
+                    const confirming = state.confirmDeleteId === p.id;
+                    return `
+                      <tr>
+                        <td>
+                          <div class="admin-post-cell">
+                            ${p.imageUrl ? `<img class="admin-post-thumb" src="${escapeHtml(p.imageUrl)}" alt="" loading="lazy" />` : `<span class="admin-post-thumb"></span>`}
+                            <div>
+                              <span class="admin-post-title">${escapeHtml(p.title)}</span>
+                              <span class="field-hint">${escapeHtml(sourceLabel)} · ${p.readingTime} min</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td><span class="kicker ${isLocalPost(p) ? "local" : ""}">${escapeHtml(p.primaryCategory)}</span></td>
+                        <td><span class="status-badge ${isDraft ? "draft" : "published"}">${isDraft ? "Borrador" : "Publicada"}</span></td>
+                        <td style="white-space:nowrap;font-size:0.84rem;color:var(--ink-muted);">${formatShortDate(p.published)}</td>
+                        <td>
+                          <div class="row-actions">
+                            <button type="button" class="tool-btn" data-view-slug="${escapeHtml(p.slug)}">Ver</button>
+                            <button type="button" class="tool-btn" data-edit-id="${escapeHtml(p.id)}">Editar</button>
+                            <button type="button" class="tool-btn" data-toggle-status="${escapeHtml(p.id)}">${isDraft ? "Publicar" : "Pausar"}</button>
+                            ${
+                              confirming
+                                ? `<button type="button" class="btn-danger" style="background:var(--accent);color:#fff;" data-confirm-del="${escapeHtml(p.id)}">Confirmar</button>
+                                   <button type="button" class="tool-btn" data-cancel-del="1">No</button>`
+                                : `<button type="button" class="btn-danger" data-ask-del="${escapeHtml(p.id)}">Borrar</button>`
+                            }
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join("")}
+              </tbody>
+            </table>`
+          : `<div class="empty-state"><h3>No hay notas en esta vista</h3><p>Probá cambiando el filtro o creá una nueva nota.</p></div>`
+      }
+    `;
+  }
+
+  function renderAdminPublishTab() {
+    const usage = estimateStorageUsage();
+    const cfg = state.githubCfg;
+    const localEdits = state.customPosts.length + Object.keys(state.editedPosts).length + state.deletedIds.length;
+
+    return `
+      <div class="publish-grid">
+        <div class="admin-card">
+          <h3 class="admin-card-title">Publicar cambios con descarga (1 clic)</h3>
+          <div class="info-callout">
+            Las notas que subís acá se guardan al instante en este navegador. Para que <strong>todos tus lectores</strong> vean las notas nuevas en internet, descargá <code>data/posts.js</code> y reemplazalo en tu carpeta de GitHub, Netlify o Vercel.
+          </div>
+          <div class="editor-action-stack">
+            <button type="button" class="btn-primary" id="exportPostsJsBtn">Descargar data/posts.js (${state.posts.length} notas)</button>
+            <button type="button" class="btn-secondary" id="exportBackupJsonBtn">Descargar respaldo completo (.json)</button>
+            <label class="btn-secondary" style="cursor:pointer;">
+              Importar respaldo (.json)
+              <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none;" />
+            </label>
+          </div>
+          <div class="storage-bar-wrap">
+            <span>Espacio local usado: <strong>${usage.mb} MB</strong> (${usage.pct}% aprox.) · Cambios locales: <strong>${localEdits}</strong></span>
+            <div class="storage-bar"><div class="storage-bar-fill" style="width:${usage.pct}%;"></div></div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 class="admin-card-title">Publicación directa en GitHub (automática)</h3>
+          <div class="info-callout">
+            Si alojás este sitio en <strong>GitHub Pages, Netlify o Vercel</strong> conectado a un repositorio de GitHub, podés publicar tus notas directo desde acá. Tu token se guarda <strong>únicamente en este navegador</strong>.
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ghRepo">Repositorio (usuario/nombre)</label>
+            <input type="text" id="ghRepo" class="admin-input" placeholder="ej: olavarriapolitica/web" value="${escapeHtml(cfg.repo)}" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field-group">
+              <label class="field-label" for="ghBranch">Rama</label>
+              <input type="text" id="ghBranch" class="admin-input" value="${escapeHtml(cfg.branch || "main")}" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ghPath">Archivo de notas</label>
+              <input type="text" id="ghPath" class="admin-input" value="${escapeHtml(cfg.path || "data/posts.js")}" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ghToken">Token de acceso de GitHub (Contents: Write)</label>
+            <input type="password" id="ghToken" class="admin-input" placeholder="github_pat_..." value="${escapeHtml(cfg.token)}" />
+          </div>
+          <div class="editor-action-stack">
+            <button type="button" class="btn-secondary" id="saveGhCfgBtn">Guardar conexión</button>
+            <button type="button" class="btn-primary" id="publishGhBtn" ${state.publishingGh ? "disabled" : ""}>
+              ${state.publishingGh ? "Publicando en GitHub…" : "Publicar cambios en la web"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-card" style="margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div>
+          <h3 class="admin-card-title" style="border:none;padding:0;margin:0 0 4px;">Importar novedades desde Blogger</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);">
+            Si todavía subís alguna nota en <strong>olavarriapolitica.blogspot.com</strong>, podés traerla acá sin duplicar las que ya están.
+          </p>
+        </div>
+        <button type="button" class="btn-secondary" id="adminSyncBtn">Sincronizar con Blogger</button>
+      </div>
+    `;
+  }
+
+  function renderAdmin() {
+    document.title = "Redacción — Olavarría Política";
+    const draftCount = state.allPosts.filter((p) => p.status === "draft").length;
+    const localCount = state.customPosts.length + Object.keys(state.editedPosts).length;
+
+    mainEl.innerHTML = `
+      <section class="admin-shell">
+        <div class="admin-header">
+          <div>
+            <span class="kicker">Panel editorial</span>
+            <h1 class="admin-title">Redacción</h1>
+            <p class="admin-subtitle">
+              Subí notas nuevas con fotos o videos, editá publicaciones existentes y gestioná todo tu archivo.
+            </p>
+          </div>
+          <button type="button" class="btn-secondary" id="exitAdminBtn">← Volver al sitio</button>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Herramientas de redacción">
+          <button type="button" class="admin-tab ${state.adminTab === "editor" ? "active" : ""}" data-admin-tab="editor" role="tab">
+            ${state.editorDraft.id ? "Editar nota" : "Nueva nota"}
+          </button>
+          <button type="button" class="admin-tab ${state.adminTab === "manage" ? "active" : ""}" data-admin-tab="manage" role="tab">
+            Mis notas
+            <span class="tab-count">${state.allPosts.length}</span>
+          </button>
+          <button type="button" class="admin-tab ${state.adminTab === "publish" ? "active" : ""}" data-admin-tab="publish" role="tab">
+            Publicar y respaldo
+            ${localCount || draftCount ? `<span class="tab-count">${localCount || draftCount}</span>` : ""}
+          </button>
+        </div>
+
+        ${
+          state.adminTab === "editor"
+            ? renderAdminEditorTab()
+            : state.adminTab === "manage"
+              ? renderAdminManageTab()
+              : renderAdminPublishTab()
+        }
+      </section>
+    `;
+
+    bindAdminEvents();
+  }
+
+  function applyEditorToolbar(fmt) {
+    const ta = document.getElementById("edBody");
+    if (!ta) return;
+    const start = ta.selectionStart || 0;
+    const end = ta.selectionEnd || 0;
+    const sel = ta.value.slice(start, end);
+    let insert = "";
+    if (fmt === "bold") insert = `**${sel || "texto en negrita"}**`;
+    else if (fmt === "italic") insert = `*${sel || "texto en cursiva"}*`;
+    else if (fmt === "h2") insert = `\n\n## ${sel || "Subtítulo"}\n\n`;
+    else if (fmt === "list") insert = `\n\n- ${sel || "Primer punto"}\n- Segundo punto\n\n`;
+    else if (fmt === "quote") insert = `\n\n> ${sel || "Cita textual destacada"}\n\n`;
+    else if (fmt === "link") insert = `[${sel || "texto del enlace"}](https://)`;
+
+    ta.value = ta.value.slice(0, start) + insert + ta.value.slice(end);
+    state.editorDraft.bodyRaw = ta.value;
+    ta.focus();
+  }
+
+  function bindAdminEvents() {
+    const exitBtn = document.getElementById("exitAdminBtn");
+    if (exitBtn) exitBtn.addEventListener("click", () => navigateToSection("Inicio"));
+
+    mainEl.querySelectorAll("[data-admin-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.adminTab = btn.dataset.adminTab;
+        state.confirmDeleteId = null;
+        renderAdmin();
+      });
+    });
+
+    // Editor tab events
+    if (state.adminTab === "editor") {
+      const bindVal = (id, key) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", (e) => {
+          state.editorDraft[key] = e.target.value;
+        });
+      };
+      bindVal("edTitle", "title");
+      bindVal("edExcerpt", "excerpt");
+      bindVal("edBody", "bodyRaw");
+      bindVal("edAuthor", "author");
+      bindVal("edDate", "publishedLocal");
+
+      const edPrimaryCat = document.getElementById("edPrimaryCat");
+      if (edPrimaryCat) {
+        edPrimaryCat.addEventListener("change", (e) => {
+          state.editorDraft.primaryCategory = e.target.value;
+          if (!state.editorDraft.categories.includes(e.target.value)) {
+            state.editorDraft.categories.push(e.target.value);
+          }
+          renderAdmin();
+        });
+      }
+
+      const edImageUrl = document.getElementById("edImageUrl");
+      if (edImageUrl) {
+        edImageUrl.addEventListener("change", (e) => {
+          state.editorDraft.imageUrl = e.target.value.trim();
+          renderAdmin();
+        });
+      }
+
+      const edVideoUrl = document.getElementById("edVideoUrl");
+      if (edVideoUrl) {
+        edVideoUrl.addEventListener("change", (e) => {
+          state.editorDraft.videoUrl = e.target.value.trim();
+          renderAdmin();
+        });
+      }
+
+      const edPortrait = document.getElementById("edPortrait");
+      if (edPortrait) {
+        edPortrait.addEventListener("change", (e) => {
+          state.editorDraft.isPortrait = e.target.checked;
+        });
+      }
+
+      mainEl.querySelectorAll("[data-toggle-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.toggleCat;
+          const arr = state.editorDraft.categories || [];
+          if (arr.includes(cat)) {
+            state.editorDraft.categories = arr.filter((c) => c !== cat);
+          } else {
+            state.editorDraft.categories = [...arr, cat];
+          }
+          btn.classList.toggle("selected");
+        });
+      });
+
+      mainEl.querySelectorAll("[data-fmt]").forEach((btn) => {
+        btn.addEventListener("click", () => applyEditorToolbar(btn.dataset.fmt));
+      });
+
+      const togglePreview = document.getElementById("togglePreviewBtn");
+      if (togglePreview) {
+        togglePreview.addEventListener("click", () => {
+          state.editorPreview = !state.editorPreview;
+          renderAdmin();
+        });
+      }
+
+      const cancelEdit = document.getElementById("cancelEditBtn");
+      if (cancelEdit) {
+        cancelEdit.addEventListener("click", () => {
+          state.editorDraft = createEmptyDraft();
+          state.editorPreview = false;
+          renderAdmin();
+        });
+      }
+
+      const removeImgBtn = document.getElementById("removeImgBtn");
+      if (removeImgBtn) {
+        removeImgBtn.addEventListener("click", () => {
+          state.editorDraft.imageUrl = "";
+          renderAdmin();
+        });
+      }
+
+      const handleImageFile = async (file) => {
+        if (!file) return;
+        try {
+          const res = await compressImageFile(file);
+          state.editorDraft.imageUrl = res.dataUrl;
+          state.editorDraft.isPortrait = res.isPortrait;
+          showToast(`Imagen cargada y optimizada (${res.width}×${res.height}px).`);
+          renderAdmin();
+        } catch (err) {
+          showToast(err.message || "Error al procesar la imagen.");
+        }
+      };
+
+      const fileInput = document.getElementById("edImageFile");
+      if (fileInput) {
+        fileInput.addEventListener("change", (e) => {
+          if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+        });
+      }
+
+      const zone = document.getElementById("uploadZone");
+      if (zone) {
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("dragover");
+        });
+        zone.addEventListener("dragleave", () => zone.classList.remove("dragover"));
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("dragover");
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleImageFile(e.dataTransfer.files[0]);
+          }
+        });
+      }
+
+      const publishBtn = document.getElementById("publishPostBtn");
+      if (publishBtn) publishBtn.addEventListener("click", () => saveEditorPost("published"));
+
+      const draftBtn = document.getElementById("saveDraftBtn");
+      if (draftBtn) draftBtn.addEventListener("click", () => saveEditorPost("draft"));
+    }
+
+    // Manage tab events
+    if (state.adminTab === "manage") {
+      mainEl.querySelectorAll("[data-manage-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.manageFilter = btn.dataset.manageFilter;
+          state.confirmDeleteId = null;
+          renderAdmin();
+        });
+      });
+
+      const ms = document.getElementById("manageSearch");
+      if (ms) {
+        ms.addEventListener("input", (e) => {
+          state.manageQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderAdmin();
+          const newMs = document.getElementById("manageSearch");
+          if (newMs) {
+            newMs.focus();
+            try { newMs.setSelectionRange(pos, pos); } catch (_) {}
+          }
+        });
+      }
+
+      mainEl.querySelectorAll("[data-view-slug]").forEach((btn) => {
+        btn.addEventListener("click", () => openPost(btn.dataset.viewSlug));
+      });
+      mainEl.querySelectorAll("[data-edit-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          loadPostIntoEditor(btn.dataset.editId);
+          state.adminTab = "editor";
+          renderAdmin();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+      mainEl.querySelectorAll("[data-toggle-status]").forEach((btn) => {
+        btn.addEventListener("click", () => togglePostStatus(btn.dataset.toggleStatus));
+      });
+      mainEl.querySelectorAll("[data-ask-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteId = btn.dataset.askDel;
+          renderAdmin();
+        });
+      });
+      mainEl.querySelectorAll("[data-cancel-del]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.confirmDeleteId = null;
+          renderAdmin();
+        });
+      });
+      mainEl.querySelectorAll("[data-confirm-del]").forEach((btn) => {
+        btn.addEventListener("click", () => deletePostById(btn.dataset.confirmDel));
+      });
+
+      const restoreBtn = document.getElementById("restoreDeletedBtn");
+      if (restoreBtn) restoreBtn.addEventListener("click", restoreDeletedPosts);
+    }
+
+    // Publish tab events
+    if (state.adminTab === "publish") {
+      const exportJs = document.getElementById("exportPostsJsBtn");
+      if (exportJs) {
+        exportJs.addEventListener("click", () => {
+          const payload = buildExportPayload(false);
+          const content = "window.OLAVARRIA_DATA = " + JSON.stringify(payload) + ";\n";
+          downloadFile("posts.js", content, "application/javascript;charset=utf-8");
+          showToast("Descargado data/posts.js con todas tus notas.");
+        });
+      }
+
+      const exportJson = document.getElementById("exportBackupJsonBtn");
+      if (exportJson) {
+        exportJson.addEventListener("click", () => {
+          const payload = buildExportPayload(true);
+          downloadFile("olavarria-politica-respaldo.json", JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+          showToast("Respaldo JSON descargado (incluye borradores).");
+        });
+      }
+
+      const importJson = document.getElementById("importJsonFile");
+      if (importJson) {
+        importJson.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(String(reader.result || "{}"));
+              const incoming = Array.isArray(parsed) ? parsed : parsed.posts;
+              if (!Array.isArray(incoming) || !incoming.length) {
+                throw new Error("El archivo no contiene notas válidas.");
+              }
+              const baseIds = new Set(state.basePosts.map((p) => p.id));
+              let imported = 0;
+              incoming.forEach((p) => {
+                if (!p || !p.id || !p.title) return;
+                if (baseIds.has(p.id)) {
+                  state.editedPosts[p.id] = p;
+                } else {
+                  const idx = state.customPosts.findIndex((x) => x.id === p.id);
+                  if (idx >= 0) state.customPosts[idx] = p;
+                  else state.customPosts.push(p);
+                }
+                imported++;
+              });
+              writeStorageJson(STORAGE_KEYS.custom, state.customPosts);
+              writeStorageJson(STORAGE_KEYS.edited, state.editedPosts);
+              rebuildPostsState();
+              updateSyncBadge(`${state.posts.length} notas publicadas`, false);
+              showToast(`Se importaron ${imported} notas correctamente.`);
+              renderAdmin();
+            } catch (err) {
+              showToast(`No se pudo importar: ${err.message}`);
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      const saveGhCfg = document.getElementById("saveGhCfgBtn");
+      if (saveGhCfg) {
+        saveGhCfg.addEventListener("click", () => {
+          state.githubCfg = {
+            repo: (document.getElementById("ghRepo").value || "").trim(),
+            branch: (document.getElementById("ghBranch").value || "main").trim(),
+            path: (document.getElementById("ghPath").value || "data/posts.js").trim(),
+            token: (document.getElementById("ghToken").value || "").trim(),
+          };
+          writeStorageJson(STORAGE_KEYS.github, state.githubCfg);
+          showToast("Conexión de GitHub guardada en este navegador.");
+        });
+      }
+
+      const pubGh = document.getElementById("publishGhBtn");
+      if (pubGh) {
+        pubGh.addEventListener("click", () => {
+          state.githubCfg = {
+            repo: (document.getElementById("ghRepo").value || "").trim(),
+            branch: (document.getElementById("ghBranch").value || "main").trim(),
+            path: (document.getElementById("ghPath").value || "data/posts.js").trim(),
+            token: (document.getElementById("ghToken").value || "").trim(),
+          };
+          writeStorageJson(STORAGE_KEYS.github, state.githubCfg);
+          publishToGitHub();
+        });
+      }
+
+      const adminSyncBtn = document.getElementById("adminSyncBtn");
+      if (adminSyncBtn) adminSyncBtn.addEventListener("click", syncFromBlogger);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Global Event Listeners & Boot
+     ------------------------------------------------------------------------ */
+  const openAdminBtn = document.getElementById("openAdminBtn");
+  if (openAdminBtn) openAdminBtn.addEventListener("click", () => openAdmin("editor"));
+  const footerAdminBtn = document.getElementById("footerAdminBtn");
+  if (footerAdminBtn) footerAdminBtn.addEventListener("click", () => openAdmin("editor"));
+
+  navLinksEl.querySelectorAll(".nav-link").forEach((btn) => {
+    btn.addEventListener("click", () => navigateToSection(btn.dataset.section));
+  });
+
+  document.querySelectorAll("[data-footer-section]").forEach((btn) => {
+    btn.addEventListener("click", () => navigateToSection(btn.dataset.footerSection));
+  });
+
+  document.getElementById("mastheadLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    navigateToSection("Inicio");
+  });
+
+  document.getElementById("navMiniBrand").addEventListener("click", (e) => {
+    e.preventDefault();
+    navigateToSection("Inicio");
+  });
+
+  searchToggle.addEventListener("click", () => {
+    const isOpen = searchPanel.classList.toggle("open");
+    searchToggle.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      searchInput.focus();
+    }
+  });
+
+  searchClear.addEventListener("click", () => {
+    state.searchQuery = "";
+    searchInput.value = "";
+    searchPanel.classList.remove("open");
+    searchToggle.setAttribute("aria-expanded", "false");
+    const targetHash = state.activeSection === "Inicio"
+      ? "#inicio"
+      : `#seccion/${encodeURIComponent(state.activeSection)}`;
+    if (window.location.hash !== targetHash) {
+      history.replaceState(null, "", targetHash);
+    }
+    render();
+  });
+
+  let searchDebounce = null;
+  searchInput.addEventListener("input", (e) => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      state.activeSlug = null;
+      state.searchQuery = e.target.value;
+      const trimmed = state.searchQuery.trim();
+      const targetHash = trimmed
+        ? `#buscar/${encodeURIComponent(trimmed)}`
+        : (state.activeSection === "Inicio" ? "#inicio" : `#seccion/${encodeURIComponent(state.activeSection)}`);
+      history.replaceState(null, "", targetHash);
+      render();
+    }, 150);
+  });
+
+  syncBtn.addEventListener("click", syncFromBlogger);
+  footerSyncBtn.addEventListener("click", syncFromBlogger);
+
+  themeToggle.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  window.addEventListener("scroll", () => {
+    navEl.classList.toggle("scrolled", window.scrollY > 140);
+    if (state.activeSlug) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      readingProgress.style.width = `${pct}%`;
+    } else {
+      readingProgress.style.width = "0%";
+    }
+  }, { passive: true });
+
+  window.addEventListener("hashchange", () => {
+    parseHash();
+    render();
+    window.scrollTo({ top: 0 });
+  });
+
+  // Init
+  setHeaderDate();
+  initTheme();
+  updateSyncBadge(`${state.posts.length} notas importadas`, false);
+  parseHash();
+  render();
+})();
+
+</script>
+</body>
+</html>
