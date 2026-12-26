@@ -2152,7 +2152,6 @@ main {
           <h4>Archivo y Continuidad</h4>
           <ul class="footer-links">
             <li><button type="button" id="footerAdminBtn">Redacción (subir nueva nota)</button></li>
-            <li><a href="https://olavarriapolitica.blogspot.com" target="_blank" rel="noopener noreferrer">Blog original en Blogger ↗</a></li>
             <li><button type="button" id="footerSyncBtn">Sincronizar últimas notas</button></li>
             <li><button type="button" data-footer-section="Inicio">Ir a la portada</button></li>
           </ul>
@@ -2160,7 +2159,6 @@ main {
       </div>
       <div class="footer-bottom">
         <span>© 2026 Olavarría Política · Olavarría, Provincia de Buenos Aires, Argentina.</span>
-        <span>Archivo sincronizado con olavarriapolitica.blogspot.com</span>
       </div>
     </div>
   </footer>
@@ -2682,19 +2680,7 @@ main {
         </div>
       </section>
 
-      <section class="sync-banner" aria-label="Redacción y sincronización con Blogger">
-        <div class="sync-banner-copy">
-          <h3>Subí notas directo a este sitio o sincronizá desde Blogger</h3>
-          <p>
-            Publicá, editá y subí fotos desde el panel de <strong>Redacción</strong>, conservando las ${state.posts.length} notas de <strong>olavarriapolitica.blogspot.com</strong>. También podés exportar el archivo actualizado o publicarlo directo en GitHub.
-          </p>
-        </div>
-        <div class="sync-banner-actions">
-          <button type="button" class="btn-primary" id="bannerAdminBtn">Subir nueva nota</button>
-          <button type="button" class="btn-secondary" id="bannerSyncBtn">Sincronizar Blogger</button>
-          <a href="${BLOG_URL}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Abrir Blogger ↗</a>
-        </div>
-      </section>
+      
     `;
 
     bindCommonInteractions();
@@ -2836,7 +2822,7 @@ main {
           </div>
           ${
             post.originalUrl
-              ? `<a href="${escapeHtml(post.originalUrl)}" target="_blank" rel="noopener noreferrer" class="orig-link">Ver publicación original en Blogger ↗</a>`
+              ? ``
               : ""
           }
         </div>
