@@ -2295,6 +2295,7 @@ main {
     // Base posts (from data/posts.js + Blogger sync) with optional local edits
     (state.basePosts || []).forEach((p) => {
       if (!p || !p.id || seenIds.has(p.id) || deletedSet.has(p.id)) return;
+      if (merged.some((m) => m.slug === p.slug)) return;
       const edited = state.editedPosts && state.editedPosts[p.id];
       if (edited) {
         merged.push({ ...p, ...edited, origin: "edited", status: edited.status || "published" });
