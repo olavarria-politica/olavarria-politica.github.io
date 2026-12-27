@@ -2154,8 +2154,7 @@ main {
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data/posts.js"></script>
-<script src="data/config.js"></script>
+  <script>for (const f of ["posts", "config"]) document.write(`<script src="data/${f}.js?t=${Math.floor(Date.now() / 60000)}"><\/script>`);</script>
 <script src="personalizar.js"></script>
   <script>
 /* ==========================================================================
@@ -3510,8 +3509,7 @@ main {
       state.adminTab = "manage";
       render();
     } else {
-      showToast("¡Nota publicada! Ya aparece en la portada.");
-      openPost(record.slug);
+      if (subirCambios()) openPost(record.slug);
     }
     return record;
   }
@@ -3604,6 +3602,9 @@ main {
       return;
     }
 
+    const n = quitadas();
+    if (n && !confirm(`Se van a quitar ${n} notas de la web. Si no querés, tocá Cancelar y usá “Restaurar borradas” en Mis notas. ¿Publicar igual?`)) return;
+
     state.publishingGh = true;
     render();
 
@@ -3653,9 +3654,8 @@ main {
         }),
       });
 
-      showToast(
-        `¡Publicado en GitHub! ${payload.posts.length} notas${uploadedImgs ? ` y ${uploadedImgs} fotos` : ""} actualizadas.`
-      );
+      try { localStorage.setItem("op_published_sig", firma(payload.posts)); } catch (_) {}
+      showToast("¡Listo! Ya está subido. En unos minutos lo ven todos.");
     } catch (err) {
       showToast(`Error al publicar en GitHub: ${err.message}`);
     } finally {
@@ -4413,6 +4413,46 @@ main {
     render();
     window.scrollTo({ top: 0 });
   });
+
+  function firma(list) {
+    return list.map((p) => `${p.id}@${p.updated || p.published}`).sort().join("|");
+  }
+  function quitadas() {
+    const ids = new Set(state.posts.map((p) => p.id));
+    return ((window.OLAVARRIA_DATA && window.OLAVARRIA_DATA.posts) || []).filter((p) => !ids.has(p.id)).length;
+  }
+  function subirCambios() {
+    state.githubCfg = { ...state.githubCfg, ...readStorageJson(STORAGE_KEYS.github, {}) };
+    state.githubCfg.repo = state.githubCfg.repo || "olavarria-politica/olavarria-politica.github.io";
+    if (!state.githubCfg.token) {
+      showToast("Todavía no está en la web: pegá tu token y tocá Publicar cambios en la web.");
+      openAdmin("publish");
+      return false;
+    }
+    showToast("Subiendo a la web…");
+    publishToGitHub();
+    return true;
+  }
+  if (!state.githubCfg.repo) state.githubCfg.repo = "olavarria-politica/olavarria-politica.github.io";
+  if (window.OP_ADMIN) {
+    const aviso = document.createElement("div");
+    aviso.id = "opPendiente";
+    aviso.style.cssText = "position:fixed;left:12px;right:12px;bottom:80px;z-index:1090;background:#9b1d26;color:#fff;padding:12px;border-radius:8px;gap:10px;align-items:center;justify-content:space-between;display:none";
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "btn-secondary";
+    boton.textContent = "Publicar en la web";
+    boton.onclick = subirCambios;
+    aviso.append("Hay cambios que solo ves vos.", boton);
+    document.body.append(aviso);
+    new MutationObserver(() => {
+      let subida = null;
+      try { subida = localStorage.getItem("op_published_sig"); } catch (_) {}
+      const ahora = firma(state.posts);
+      const igual = ahora === subida || ahora === firma((window.OLAVARRIA_DATA && window.OLAVARRIA_DATA.posts) || []);
+      aviso.style.display = igual || state.publishingGh ? "none" : "flex";
+    }).observe(mainEl, { childList: true });
+  }
 
   // Init
   setHeaderDate();
