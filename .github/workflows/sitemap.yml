@@ -1,0 +1,80 @@
+name: Actualizar Sitemap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar sitemap
+        run: |
+          python3 - <<'PY'
+          import os
+          from datetime import date
+          from xml.etree.ElementTree import Element, SubElement, ElementTree
+
+          BASE = "https://olavarria-politica.github.io"
+          EXCLUDED = {
+              ".git", ".github", "node_modules",
+              "vendor", "_site"
+          }
+
+          root = Element(
+              "urlset",
+              xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+          )
+
+          for folder, dirs, files in os.walk("."):
+              dirs[:] = [
+                  d for d in dirs
+                  if d not in EXCLUDED
+              ]
+
+              for filename in files:
+                  path = os.path.join(folder, filename)
+
+                  if not filename.lower().endswith(".html"):
+                      continue
+
+                  if path.startswith("./"):
+                      path = path[2:]
+
+                  if path == "404.html":
+                      continue
+
+                  if path == "index.html":
+                      url = BASE + "/"
+                  elif path.endswith("/index.html"):
+                      url = BASE + "/" + path[:-10]
+                  else:
+                      url = BASE + "/" + path
+
+                  item = SubElement(root, "url")
+                  SubElement(item, "loc").text = url
+                  SubElement(item, "lastmod").text = date.today().isoformat()
+
+          ElementTree(root).write(
+              "sitemap.xml",
+              encoding="utf-8",
+              xml_declaration=True
+          )
+          PY
+
+      - name: Publicar sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "Actualizar sitemap"
+          git push
