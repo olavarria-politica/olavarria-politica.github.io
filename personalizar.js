@@ -27,7 +27,7 @@ async function mostrarVisitas(caja) {
   }));
   caja.textContent = "Visitas (solo las ves vos). " + partes.join(" · ");
 }
-const BASE = { nombre: "Olavarría Política", monograma: "OP", bajada: "", pie: "", aviso: "", colores: {}, banners: [] };
+const BASE = { nombre: "Olavarría Política", monograma: "OP", bajada: "", pie: "", aviso: "", newsletter: "", colores: {}, banners: [] };
 const ZONAS = { encabezado: "Debajo del título", antes: "Antes de las notas", final: "Al final de la página" };
 const COLORES = [["--bg", "Fondo", "#f8f7f3"], ["--accent", "Color destacado", "#9b1d26"], ["--navy", "Barra superior y pie", "#0a1628"], ["--ink", "Títulos", "#0f1724"]];
 const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } };
@@ -54,6 +54,27 @@ function retitular() {
   const t = document.title.replace(BASE.nombre, cfg.nombre);
   if (t !== document.title) document.title = t;
 }
+function cajaNewsletter() {
+  let caja = $("#opNews");
+  if (!/^https:\/\/script\.google\.com\//.test(cfg.newsletter || "")) { if (caja) caja.remove(); return; }
+  if (caja) return;
+  const mail = el("input", { type: "email", required: true, placeholder: "tu@mail.com" });
+  const trampa = el("input", { name: "web", tabIndex: -1, autocomplete: "off" }); trampa.style.cssText = "position:absolute;left:-9999px";
+  const msg = el("p", { role: "status" });
+  mail.style.cssText = "flex:1;min-width:200px;padding:12px;font:inherit;border:1px solid var(--rule);border-radius:6px";
+  const form = el("form", {}, mail, trampa, el("button", { type: "submit", className: "btn-primary", textContent: "Suscribirme" }));
+  form.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+  form.onsubmit = async e => {
+    e.preventDefault(); msg.textContent = "Enviando…";
+    try {
+      await fetch(cfg.newsletter, { method: "POST", mode: "no-cors", body: new URLSearchParams({ email: mail.value, web: trampa.value }) });
+      msg.textContent = "Revisá tu mail (también Spam) para confirmar la suscripción."; form.reset();
+    } catch (_) { msg.textContent = "No se pudo enviar. Probá de nuevo en un rato."; }
+  };
+  caja = el("section", { id: "opNews" }, el("h2", { textContent: "Recibí las noticias en tu mail" }), el("p", { textContent: "Un resumen diario. Usamos tu mail solo para esto y podés darte de baja cuando quieras." }), form, msg);
+  caja.style.cssText = "max-width:640px;margin:32px auto;padding:20px 16px;border-top:3px solid var(--accent)";
+  $("#appMain").after(caja);
+}
 function aplicar() {
   const vars = COLORES.filter(([v]) => cfg.colores[v]).map(([v]) => `${v}:${cfg.colores[v]}`);
   if (cfg.colores["--accent"]) vars.push(`--accent-hover:${cfg.colores["--accent"]}`);
@@ -74,6 +95,7 @@ function aplicar() {
       return el("figure", {}, el("figcaption", { textContent: "Publicidad" }), nodo);
     }));
   }
+  cajaNewsletter();
   retitular();
 }
 function cambio() {
@@ -152,6 +174,7 @@ function armar(panel) {
       campo("Aviso destacado arriba (vacío = oculto)", cfg.aviso, set("aviso"))),
     seccion("Colores (tema claro)", ...COLORES.map(([v, t, d]) => campo(t, cfg.colores[v] || d, c => { cfg.colores[v] = c; cambio(); }, "color"))),
     seccion("Banners publicitarios", banners, boton("Agregar banner", () => { cfg.banners.push({ pos: "antes", img: "", link: "" }); cambio(); listaBanners(banners); })),
+    seccion("Newsletter", campo("Link de la aplicación de Google", cfg.newsletter || "", v => { cfg.newsletter = v.trim(); cambio(); })),
     seccion("Publicación", campo("Repositorio (usuario/repo)", g.repo || "", gh("repo")), campo("Rama", g.branch || "main", gh("branch")), campo("Token de GitHub", g.token || "", gh("token"), "password")),
     boton("Publicar diseño", publicar, "btn-primary"),
     boton("Descartar borrador", () => { try { localStorage.removeItem(KEY); } catch (_) {} cfg = publicado(); aplicar(); armar(panel); estado.textContent = "Borrador descartado."; }),
