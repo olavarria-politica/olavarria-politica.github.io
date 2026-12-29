@@ -4,6 +4,29 @@ const ADMIN = new URLSearchParams(location.search).has("admin");
 window.OP_ADMIN = ADMIN;
 if (ADMIN) document.documentElement.classList.add("es-admin");
 const KEY = "op_config_draft_v1", GH = "op_github_cfg_v1";
+const CUENTA = "https://abacus.jasoncameron.dev/", ESPACIO = "olavarria-politica.github.io";
+function claves() {
+  const dia = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Argentina/Buenos_Aires" });
+  return [["Hoy", "d-" + dia], ["Este mes", "m-" + dia.slice(0, 7)], ["En total", "total"]];
+}
+// Cuenta una visita por sesión. No cuenta los navegadores donde se abrió el menú de administración.
+try {
+  if (ADMIN) localStorage.setItem("op_soy_duenio", "1");
+  else if (location.protocol.startsWith("http") && !localStorage.getItem("op_soy_duenio") && !sessionStorage.getItem("op_visita")) {
+    sessionStorage.setItem("op_visita", "1");
+    for (const [, k] of claves()) fetch(`${CUENTA}hit/${ESPACIO}/${k}`).catch(() => {});
+  }
+} catch (_) {}
+async function mostrarVisitas(caja) {
+  const partes = await Promise.all(claves().map(async ([nombre, k]) => {
+    try {
+      const res = await fetch(`${CUENTA}get/${ESPACIO}/${k}`, { cache: "no-store" });
+      if (res.status === 404) return `${nombre}: 0`;
+      return `${nombre}: ${(await res.json()).value ?? "sin dato"}`;
+    } catch (_) { return `${nombre}: sin dato`; }
+  }));
+  caja.textContent = "Visitas (solo las ves vos). " + partes.join(" · ");
+}
 const BASE = { nombre: "Olavarría Política", monograma: "OP", bajada: "", pie: "", aviso: "", colores: {}, banners: [] };
 const ZONAS = { encabezado: "Debajo del título", antes: "Antes de las notas", final: "Al final de la página" };
 const COLORES = [["--bg", "Fondo", "#f8f7f3"], ["--accent", "Color destacado", "#9b1d26"], ["--navy", "Barra superior y pie", "#0a1628"], ["--ink", "Títulos", "#0f1724"]];
@@ -119,8 +142,10 @@ function armar(panel) {
   const banners = el("div"); listaBanners(banners);
   const g = read(GH) || {};
   const gh = k => v => { g[k] = v.trim(); try { localStorage.setItem(GH, JSON.stringify(g)); } catch (_) {} };
+  const visitas = el("p", { textContent: "Cargando visitas…" }); mostrarVisitas(visitas);
   panel.replaceChildren(
     boton("Cerrar", () => panel.hidden = true),
+    visitas,
     boton("Escribir o editar notas", () => { panel.hidden = true; $("#openAdminBtn").click(); }, "btn-primary"),
     seccion("Títulos y textos", campo("Nombre del sitio", cfg.nombre, set("nombre")), campo("Iniciales del logo", cfg.monograma, set("monograma")),
       campo("Bajada", cfg.bajada || orig.bajada, set("bajada"), "area"), campo("Texto del pie", cfg.pie || orig.pie, set("pie"), "area"),
