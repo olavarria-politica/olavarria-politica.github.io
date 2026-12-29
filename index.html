@@ -2296,6 +2296,8 @@ main {
     (state.basePosts || []).forEach((p) => {
       if (!p || !p.id || seenIds.has(p.id) || deletedSet.has(p.id)) return;
       if (merged.some((m) => m.slug === p.slug)) return;
+      // Notas programadas: los visitantes las ven recién a la hora fijada.
+      if (!window.OP_ADMIN && Date.parse(p.published) > Date.now()) return;
       const edited = state.editedPosts && state.editedPosts[p.id];
       if (edited) {
         merged.push({ ...p, ...edited, origin: "edited", status: edited.status || "published" });
