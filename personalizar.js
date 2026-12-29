@@ -71,7 +71,7 @@ function cajaNewsletter() {
       msg.textContent = "Revisá tu mail (también Spam) para confirmar la suscripción."; form.reset();
     } catch (_) { msg.textContent = "No se pudo enviar. Probá de nuevo en un rato."; }
   };
-  caja = el("section", { id: "opNews" }, el("h2", { textContent: "Recibí las noticias en tu mail" }), el("p", { textContent: "Un resumen diario. Usamos tu mail solo para esto y podés darte de baja cuando quieras." }), form, msg);
+  caja = el("section", { id: "opNews" }, el("h2", { textContent: "Recibí las noticias en tu mail" }), el("p", { textContent: "Cada nota nueva y un resumen semanal. Usamos tu mail solo para esto y podés darte de baja cuando quieras." }), form, msg);
   caja.style.cssText = "max-width:640px;margin:32px auto;padding:20px 16px;border-top:3px solid var(--accent)";
   $("#appMain").after(caja);
 }
